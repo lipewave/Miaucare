@@ -2,59 +2,39 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MiauCare — Remédios do Gatinho</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fonte arredondada e amigável: Nunito -->
+
+  <!-- Fonte Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Firebase SDK Compat v10.12.2 (App + Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Nunito', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            cream: '#FFFDF9',
+            cream: '#FAF8F5',
             babygreen: {
               DEFAULT: '#D1FAE5',
-              soft: '#BBF7D0',
               border: '#34D399',
-              dark: '#065F46'
+              text: '#065F46'
             },
             babypink: {
               DEFAULT: '#FCE7F3',
-              soft: '#FBCFE8',
               border: '#F472B6',
-              dark: '#9D174D'
-            },
-            peach: {
-              50: '#FFF5F0',
-              100: '#FFE8DC',
-              200: '#FFD0B8',
-              400: '#FF9B71',
-              500: '#F87D4B',
-            },
-            mint: {
-              50: '#F0FAF5',
-              100: '#DCF4E7',
-              400: '#5EC495',
-              500: '#3DAE7B',
-            },
-            lavender: {
-              50: '#F5F3FF',
-              100: '#EDE9FE',
-              400: '#9D8DF1',
-              500: '#816CE8',
-            },
-            ink: {
-              700: '#3D3A4B',
-              500: '#6E6A80',
-              300: '#A5A1B5',
+              text: '#9D174D'
             }
           }
         }
@@ -63,184 +43,98 @@
   </script>
 
   <style>
-    /* Rolagem total e suave da tela inteira */
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
+      font-family: 'Inter', sans-serif;
       background-color: #F3EFEA;
-      background-image: radial-gradient(#E3DDD5 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: #3D3A4B;
+      color: #1E293B;
       -webkit-tap-highlight-color: transparent;
-      overflow-y: auto;
     }
 
-    /* Scrollbar discreta para o seletor de horário */
-    .app-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-    .app-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .app-scroll::-webkit-scrollbar-thumb {
-      background: #E2DCE8;
-      border-radius: 9999px;
-    }
-
-    /* Animação suave ao marcar o Checkbox */
-    @keyframes checkPop {
-      0% { transform: scale(1); }
-      40% { transform: scale(0.85); }
-      75% { transform: scale(1.15); }
-      100% { transform: scale(1); }
-    }
-
-    .check-animate {
-      animation: checkPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .check-stroke {
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-      transition: stroke-dashoffset 0.3s ease-out 0.05s;
-    }
-
-    .is-checked .check-stroke {
-      stroke-dashoffset: 0;
-    }
-
-    /* Animação suave ao abrir o seletor de horário */
-    .time-dropdown {
-      transform-origin: top right;
-      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
-    }
-    .time-dropdown.closed {
-      opacity: 0;
-      transform: scale(0.92) translateY(-6px);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .time-dropdown.open {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    /* Entrada suave de cartões e modais */
-    @keyframes cardSlideIn {
+    @keyframes modalPop {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .card-enter {
-      animation: cardSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes modalPopIn {
-      from {
-        opacity: 0;
-        transform: scale(0.92) translateY(10px);
+        transform: scale(0.94) translateY(8px);
       }
       to {
         opacity: 1;
         transform: scale(1) translateY(0);
       }
     }
-    .modal-card-enter {
-      animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+    .modal-animate {
+      animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-    .sync-pulse {
-      animation: pulseDot 1.4s ease-in-out infinite;
-    }
-
-    /* Destaque visual dos quadrados de identificação (Verde Bebê e Rosa Claro) */
-    .role-square-active {
-      transform: scale(1.07);
-      box-shadow: 0 0 0 3px #FFFDF9, 0 0 0 5.5px #3D3A4B;
+    .role-btn-active {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5.5px #1E293B;
       opacity: 1;
     }
-    .role-square-inactive {
-      transform: scale(0.95);
+
+    .role-btn-inactive {
+      transform: scale(0.96);
       opacity: 0.65;
     }
   </style>
 </head>
-<body class="min-h-screen w-full flex flex-col items-center justify-start sm:py-6 md:py-8">
+<body class="min-h-screen w-full flex flex-col items-center justify-start sm:py-6">
 
-  <!-- ======================================================================= -->
-  <!-- TELA 1: ACESSO COM SENHA COMPARTILHADA                                  -->
-  <!-- ======================================================================= -->
-  <section id="login-screen" class="w-full min-h-screen sm:min-h-[820px] sm:max-w-[430px] bg-cream sm:rounded-[40px] sm:border-[8px] sm:border-white shadow-[0_24px_60px_-15px_rgba(61,58,75,0.16)] flex flex-col justify-between p-6 sm:p-8">
-    <div class="hidden sm:flex justify-center pt-1 pb-2">
-      <div class="w-20 h-1.5 bg-peach-200/70 rounded-full"></div>
-    </div>
-
+  <!-- ===================================================================== -->
+  <!-- TELA 1: ACESSO POR SENHA COMPARTILHADA (SHA-256)                      -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="w-full min-h-screen sm:min-h-[820px] sm:max-w-[440px] bg-cream sm:rounded-[36px] sm:border-[6px] sm:border-white shadow-xl flex flex-col justify-between p-6 sm:p-8">
     <div class="my-auto py-6">
-      <!-- Mascote Gatinho -->
-      <div class="w-20 h-20 mx-auto rounded-3xl bg-peach-100 flex items-center justify-center shadow-sm border border-peach-200/70 mb-5">
-        <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 26L14 12L26 19" fill="#FF9B71" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M48 26L50 12L38 19" fill="#FF9B71" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M14 34C14 23.5066 22.0589 16 32 16C41.9411 16 50 23.5066 50 34C50 44.4934 42.5 50 32 50C21.5 50 14 44.4934 14 34Z" fill="#FFFDF9" stroke="#3D3A4B" stroke-width="2.5"/>
-          <circle cx="21" cy="37" r="3" fill="#FFD0B8"/>
-          <circle cx="43" cy="37" r="3" fill="#FFD0B8"/>
-          <path d="M22 31C23 29.5 25 29.5 26 31" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M38 31C39 29.5 41 29.5 42 31" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M30 35.5H34L32 37.5L30 35.5Z" fill="#F87D4B" stroke="#3D3A4B" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M28.5 39.5C29.5 41 31 41 32 39.5C33 41 34.5 41 35.5 39.5" stroke="#3D3A4B" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M11 34H16M11 38H16" stroke="#3D3A4B" stroke-width="2" stroke-linecap="round"/>
-          <path d="M48 34H53M48 38H53" stroke="#3D3A4B" stroke-width="2" stroke-linecap="round"/>
+      <!-- Ícone Gatinho -->
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-100/80 border border-amber-200 flex items-center justify-center shadow-xs mb-5">
+        <svg class="w-12 h-12 text-amber-600" viewBox="0 0 64 64" fill="none">
+          <path d="M16 26L14 12L26 19" fill="#FDBA74" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M48 26L50 12L38 19" fill="#FDBA74" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 34C14 23.5 22.1 16 32 16C41.9 16 50 23.5 50 34C50 44.5 42.5 50 32 50C21.5 50 14 44.5 14 34Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="21" cy="37" r="3" fill="#FED7AA"/>
+          <circle cx="43" cy="37" r="3" fill="#FED7AA"/>
+          <path d="M22 31C23 29.5 25 29.5 26 31" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M38 31C39 29.5 41 29.5 42 31" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M30 35.5H34L32 37.5L30 35.5Z" fill="#F97316" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M28.5 39.5C29.5 41 31 41 32 39.5C33 41 34.5 41 35.5 39.5" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       </div>
 
       <div class="text-center">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-peach-500 bg-peach-100/80 px-3 py-1 rounded-full">
-          MiauCare • Acesso Privado
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+          MiauCare • Acesso Compartilhado
         </span>
-        <h1 class="text-2xl font-extrabold text-ink-700 mt-3">Senha da Casa</h1>
-        <p class="text-xs font-semibold text-ink-500 mt-2 leading-relaxed max-w-[290px] mx-auto">
-          Digite a senha combinada entre vocês dois. Apenas quem possui essa senha exata vê e atualiza os remédios do gatinho.
+        <h1 class="text-2xl font-extrabold text-slate-800 mt-3">Senha da Casa</h1>
+        <p class="text-xs text-slate-500 mt-2 leading-relaxed max-w-[300px] mx-auto">
+          Digite a senha combinada entre vocês dois. Apenas quem tem essa senha exata acessa e atualiza os remédios do gato.
         </p>
       </div>
 
-      <!-- Formulário de Senha Compartilhada -->
       <form id="login-form" class="mt-7 space-y-4">
         <div>
-          <label for="shared-password-input" class="block text-xs font-extrabold text-ink-700 mb-1.5 ml-1">
-            Senha compartilhada
+          <label for="shared-password-input" class="block text-xs font-bold text-slate-700 mb-1.5">
+            Senha Compartilhada (mínimo 6 caracteres)
           </label>
           <div class="relative">
             <input
               id="shared-password-input"
               type="password"
               autocomplete="current-password"
-              placeholder="Ex.: GatoLaranja#2026"
-              class="w-full bg-white border-2 border-peach-200/80 focus:border-peach-500 rounded-2xl px-4 py-3.5 pr-12 text-sm font-bold text-ink-700 outline-none shadow-2xs transition-all placeholder:text-ink-300"
+              placeholder="Digite a senha combinada..."
+              class="w-full bg-white border-2 border-slate-200 focus:border-amber-500 rounded-2xl px-4 py-3.5 pr-12 text-sm font-semibold text-slate-800 outline-none transition-colors"
             />
             <button
               type="button"
-              id="toggle-password-visibility"
+              id="toggle-password-btn"
               aria-label="Mostrar ou ocultar senha"
-              class="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-xl text-ink-300 hover:text-ink-700 transition-colors cursor-pointer"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-xl text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
             >
-              <svg id="eye-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Olho Aberto -->
+              <svg id="eye-open-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
                 <circle cx="12" cy="12" r="3"/>
               </svg>
-              <svg id="eye-icon-closed" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Olho Fechado -->
+              <svg id="eye-closed-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
                 <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
                 <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
@@ -248,278 +142,224 @@
               </svg>
             </button>
           </div>
-          <p id="login-error-msg" class="hidden text-xs font-bold text-rose-500 mt-2 ml-1">
+          <p id="login-error-text" class="hidden text-xs font-semibold text-rose-600 mt-2">
             A senha deve ter pelo menos 6 caracteres.
           </p>
         </div>
 
         <button
           type="submit"
-          id="login-submit-btn"
-          class="w-full bg-peach-500 hover:bg-peach-400 text-white text-sm font-extrabold py-3.5 px-5 rounded-2xl shadow-[0_8px_20px_rgba(248,125,75,0.3)] transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+          id="enter-house-btn"
+          class="w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-5 rounded-2xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
         >
           <span>Entrar na Casa</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14"/>
             <path d="m12 5 7 7-7 7"/>
           </svg>
         </button>
       </form>
 
-      <!-- Aviso discreto caso o Firebase ainda não tenha sido preenchido -->
-      <div id="firebase-pending-banner" class="hidden mt-5 p-3.5 rounded-2xl bg-lavender-50 border border-lavender-100 text-[11px] font-semibold text-ink-500 leading-relaxed">
-        <span class="font-extrabold text-lavender-500 block mb-0.5">Modo Local Ativo</span>
-        Para sincronizar entre os dois celulares pela internet, cole suas chaves do Firebase em <code class="font-mono text-ink-700">FIREBASE_CONFIG</code> no arquivo HTML.
+      <!-- Aviso discreto de Modo Demonstração / Local -->
+      <div id="demo-mode-banner" class="hidden mt-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-800 leading-relaxed">
+        <span class="font-bold block mb-0.5">Modo Demonstração / Local Ativo</span>
+        As chaves do Firebase ainda não foram preenchidas em <code class="font-mono bg-white/80 px-1 rounded">FIREBASE_CONFIG</code>. Você já pode testar tudo normalmente neste aparelho.
       </div>
     </div>
 
-    <footer class="pt-4 border-t border-gray-100 text-center">
-      <p class="text-xs font-bold text-ink-300 tracking-wide">
-        criado por <span class="text-peach-500">LipeWave</span>
-      </p>
+    <footer class="pt-4 border-t border-slate-200/70 text-center">
+      <p class="text-xs font-medium text-slate-400">MiauCare • Cuidado compartilhado</p>
     </footer>
   </section>
 
-  <!-- ======================================================================= -->
-  <!-- TELA 2: APLICATIVO PRINCIPAL (COMPARTILHADO ENTRE AS 2 PESSOAS)          -->
-  <!-- ======================================================================= -->
-  <main id="app-frame" class="hidden relative w-full min-h-screen sm:min-h-[820px] sm:max-w-[430px] bg-cream sm:rounded-[40px] sm:border-[8px] sm:border-white shadow-[0_24px_60px_-15px_rgba(61,58,75,0.16)] flex flex-col">
-
-    <!-- Entalhe decorativo superior -->
-    <div class="hidden sm:flex justify-center pt-3 pb-1 bg-peach-50/70 sm:rounded-t-[32px]">
-      <div class="w-20 h-1.5 bg-peach-200/70 rounded-full"></div>
-    </div>
+  <!-- ===================================================================== -->
+  <!-- TELA 2: APLICATIVO PRINCIPAL                                          -->
+  <!-- ===================================================================== -->
+  <main id="app-screen" class="hidden w-full min-h-screen sm:min-h-[820px] sm:max-w-[440px] bg-cream sm:rounded-[36px] sm:border-[6px] sm:border-white shadow-xl flex flex-col">
 
     <!-- Cabeçalho -->
-    <header class="px-6 pt-6 pb-4 bg-gradient-to-b from-peach-50/95 to-cream sm:rounded-t-[32px]">
-      <div class="flex items-start justify-between gap-2.5">
-        <div class="flex items-center gap-3 min-w-0">
-          <!-- Ícone Flat Gatinho -->
-          <div class="w-13 h-13 p-1.5 rounded-2xl bg-peach-100 flex items-center justify-center shadow-sm border border-peach-200/60 shrink-0">
-            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M16 26L14 12L26 19" fill="#FF9B71" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M48 26L50 12L38 19" fill="#FF9B71" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M14 34C14 23.5066 22.0589 16 32 16C41.9411 16 50 23.5066 50 34C50 44.4934 42.5 50 32 50C21.5 50 14 44.4934 14 34Z" fill="#FFFDF9" stroke="#3D3A4B" stroke-width="2.5"/>
-              <circle cx="21" cy="37" r="3" fill="#FFD0B8"/>
-              <circle cx="43" cy="37" r="3" fill="#FFD0B8"/>
-              <path d="M22 31C23 29.5 25 29.5 26 31" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M38 31C39 29.5 41 29.5 42 31" stroke="#3D3A4B" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M30 35.5H34L32 37.5L30 35.5Z" fill="#F87D4B" stroke="#3D3A4B" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M28.5 39.5C29.5 41 31 41 32 39.5C33 41 34.5 41 35.5 39.5" stroke="#3D3A4B" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M11 34H16M11 38H16" stroke="#3D3A4B" stroke-width="2" stroke-linecap="round"/>
-              <path d="M48 34H53M48 38H53" stroke="#3D3A4B" stroke-width="2" stroke-linecap="round"/>
-            </svg>
+    <header class="px-5 pt-6 pb-4 bg-gradient-to-b from-amber-50/90 to-cream sm:rounded-t-[30px] border-b border-slate-200/60">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl font-extrabold text-slate-800 tracking-tight">MiauCare</h1>
+            <span id="sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+              <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="sync-label">Sincronizado</span>
+            </span>
           </div>
 
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-peach-500 bg-peach-100/80 px-2.5 py-0.5 rounded-full">MiauCare</span>
-              <!-- Relógio em tempo real -->
-              <span
-                id="live-clock-badge"
-                title="Hora atual • Zera automaticamente às 02:00"
-                class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white text-ink-700 border border-peach-200/70 shadow-2xs"
-              >
-                <svg class="w-3 h-3 text-peach-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-                <span id="live-clock-text">--:--:--</span>
-              </span>
-            </div>
-            <h1 class="text-xl font-extrabold text-ink-700 mt-1 leading-tight">Remédios de Hoje</h1>
-            <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
-              <button
-                id="sync-status-btn"
-                type="button"
-                title="Toque para atualizar agora"
-                class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-mint-50 text-mint-500 border border-mint-100 hover:brightness-95 transition-all cursor-pointer"
-              >
-                <span id="sync-dot" class="w-2 h-2 rounded-full bg-mint-500"></span>
-                <span id="sync-status-text">Sincronizado</span>
-              </button>
-              <span class="text-[11px] font-semibold text-ink-300">• Zera às 02:00</span>
-            </div>
+          <!-- Relógio em tempo real + Data atual -->
+          <div class="mt-1.5 flex items-center gap-2 text-xs font-semibold text-slate-500 flex-wrap">
+            <span id="live-clock" class="font-mono font-bold text-slate-700 bg-white px-2 py-0.5 rounded-lg border border-slate-200/80 shadow-2xs">--:--:--</span>
+            <span id="live-date" class="capitalize">--/--/----</span>
           </div>
+          <p class="text-[11px] text-slate-400 mt-1">Ciclo diário • Zera automaticamente às 02:00</p>
         </div>
 
-        <!-- Botões de Ação do Cabeçalho: Zerar Marcações + Sair/Trocar Senha -->
+        <!-- Botões do Cabeçalho: Zerar Dia e Sair / Trocar Senha -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             id="reset-day-btn"
-            title="Zerar todas as marcações"
-            aria-label="Zerar todas as marcações"
-            class="p-2.5 rounded-2xl bg-white border border-gray-100 text-ink-500 hover:text-peach-500 hover:border-peach-200 shadow-sm transition-all active:scale-95 cursor-pointer"
+            title="Zerar todas as marcações do ciclo atual"
+            class="px-3 py-2 rounded-2xl bg-white border border-slate-200 text-slate-600 hover:text-amber-600 hover:border-amber-300 text-xs font-bold shadow-2xs transition-all active:scale-95 cursor-pointer"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-              <path d="M3 3v5h5"/>
-            </svg>
+            Zerar Dia
           </button>
 
           <button
             type="button"
             id="logout-btn"
             title="Sair / Trocar Senha"
-            aria-label="Sair ou trocar senha"
-            class="p-2.5 rounded-2xl bg-white border border-gray-100 text-ink-500 hover:text-rose-500 hover:border-rose-200 shadow-sm transition-all active:scale-95 cursor-pointer"
+            class="px-2.5 py-2 rounded-2xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-300 text-xs font-bold shadow-2xs transition-all active:scale-95 cursor-pointer flex items-center gap-1"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
               <polyline points="16 17 21 12 16 7"/>
               <line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
+            <span class="hidden xs:inline">Sair</span>
           </button>
         </div>
       </div>
 
-      <!-- Barra de Identidade Visual ("Quem marca" + Quadrado Verde Bebê + Quadrado Rosa Claro + Aviso) -->
-      <div class="mt-4 bg-white/95 rounded-2xl p-3.5 border border-peach-100/90 shadow-2xs">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3" role="group" aria-label="Selecionar identificador de cor">
-            <span class="text-xs font-extrabold text-ink-700">Quem marca:</span>
+      <!-- Aviso discreto se estiver em modo local dentro do app -->
+      <div id="app-demo-notice" class="hidden mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-800">
+        Modo local ativo (preencha <code class="font-mono font-bold">FIREBASE_CONFIG</code> para sincronizar entre dois celulares).
+      </div>
 
-            <!-- Quadrado Verde Bebê -->
+      <!-- Identificação Visual ("Quem marca") -->
+      <div class="mt-4 bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3" role="group" aria-label="Escolher cor de identificação">
+            <span class="text-xs font-bold text-slate-700">Quem marca:</span>
+
+            <!-- Botão Quadrado Verde Bebê -->
             <button
               type="button"
-              id="btn-select-babygreen"
-              aria-label="Selecionar identificador Verde Bebê"
+              id="select-green-btn"
+              aria-label="Selecionar Verde Bebê"
               aria-pressed="true"
-              title="Verde Bebê"
-              class="w-10 h-10 rounded-xl bg-[#D1FAE5] border-2 border-[#34D399] transition-all duration-200 cursor-pointer flex items-center justify-center shadow-2xs"
+              class="w-11 h-11 rounded-2xl bg-[#D1FAE5] border-2 border-[#34D399] flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xs"
             >
-              <svg id="icon-check-babygreen" class="w-4 h-4 text-emerald-800 transition-opacity duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <svg id="green-active-check" class="w-5 h-5 text-emerald-900 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </button>
 
-            <!-- Quadrado Rosa Claro -->
+            <!-- Botão Quadrado Rosa Claro -->
             <button
               type="button"
-              id="btn-select-babypink"
-              aria-label="Selecionar identificador Rosa Claro"
+              id="select-pink-btn"
+              aria-label="Selecionar Rosa Claro"
               aria-pressed="false"
-              title="Rosa Claro"
-              class="w-10 h-10 rounded-xl bg-[#FCE7F3] border-2 border-[#F472B6] transition-all duration-200 cursor-pointer flex items-center justify-center shadow-2xs"
+              class="w-11 h-11 rounded-2xl bg-[#FCE7F3] border-2 border-[#F472B6] flex items-center justify-center transition-all duration-200 cursor-pointer shadow-2xs"
             >
-              <svg id="icon-check-babypink" class="w-4 h-4 text-pink-800 opacity-0 transition-opacity duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <svg id="pink-active-check" class="w-5 h-5 text-pink-900 opacity-0 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
             </button>
           </div>
 
-          <span id="active-role-label" class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-[#D1FAE5]/80 text-emerald-900 border border-[#34D399]">
+          <span id="active-role-badge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#D1FAE5] text-emerald-900 border border-[#34D399]">
             Verde Bebê
           </span>
         </div>
 
-        <!-- Aviso Explicativo -->
-        <p class="mt-2.5 pt-2 border-t border-gray-100 text-[11px] font-semibold text-ink-500 leading-snug">
+        <p class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] font-medium text-slate-500">
           Ao marcar sua identificação, suas ações estarão identificadas dessa forma.
         </p>
       </div>
 
-      <!-- Cartão de Progresso Diário -->
-      <div class="mt-4 bg-white rounded-2xl p-4 border border-peach-100/80 shadow-[0_4px_16px_rgba(248,125,75,0.06)]">
-        <div class="flex items-center justify-between text-xs font-bold mb-2">
-          <span class="text-ink-500 flex items-center gap-1.5">
-            <!-- Ícone Patinha Flat -->
-            <svg class="w-4 h-4 text-mint-500" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="12" cy="15.5" r="3.5"/>
-              <circle cx="6.5" cy="11.5" r="1.8"/>
-              <circle cx="9.8" cy="8.5" r="1.8"/>
-              <circle cx="14.2" cy="8.5" r="1.8"/>
-              <circle cx="17.5" cy="11.5" r="1.8"/>
-            </svg>
-            Progresso das doses
-          </span>
-          <span id="progress-text" class="text-ink-700 bg-mint-50 text-mint-500 px-2.5 py-0.5 rounded-full">0 de 0 concluídos</span>
+      <!-- Barra de Progresso -->
+      <div class="mt-3.5 bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs">
+        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+          <span class="text-slate-600">Progresso de hoje</span>
+          <span id="progress-label" class="text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">0 de 0 concluídos</span>
         </div>
-        <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-mint-400 to-mint-500 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
     </header>
 
-    <!-- Barra de Ação Rápida (+ Novo Remédio) -->
-    <div class="px-6 py-3 flex items-center justify-between">
-      <span class="text-xs font-bold text-ink-300 uppercase tracking-wider">Lista Diária</span>
+    <!-- Barra Superior da Lista + Botão Novo Remédio -->
+    <div class="px-5 pt-4 pb-2 flex items-center justify-between">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Medicamentos</h2>
       <button
         type="button"
-        id="add-med-btn"
-        class="flex items-center gap-1.5 bg-peach-500 hover:bg-peach-400 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-[0_6px_16px_rgba(248,125,75,0.28)] transition-all active:scale-95 cursor-pointer"
+        id="open-new-med-btn"
+        class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-sm transition-all cursor-pointer"
       >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <path d="M12 5v14M5 12h14"/>
         </svg>
         <span>Novo Remédio</span>
       </button>
     </div>
 
-    <!-- Lista Vertical com Rolagem Total da Tela -->
-    <section id="meds-list" class="flex-1 px-6 pt-2 pb-10 space-y-5"></section>
+    <!-- Lista de Cartões de Remédios -->
+    <section id="meds-container" class="flex-1 px-5 pt-2 pb-10 space-y-3.5"></section>
 
     <!-- Estado Vazio -->
-    <div id="empty-state" class="hidden flex-1 flex flex-col items-center justify-center px-8 py-14 text-center">
-      <div class="w-16 h-16 rounded-3xl bg-lavender-50 text-lavender-400 flex items-center justify-center mb-3">
-        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
-          <path d="m8.5 8.5 7 7"/>
-        </svg>
-      </div>
-      <p class="text-base font-bold text-ink-700">Nenhum remédio na lista</p>
-      <p class="text-xs text-ink-500 mt-1 leading-relaxed">Toque em <strong>+ Novo Remédio</strong> para cadastrar os horários e doses do seu gatinho.</p>
+    <div id="empty-state" class="hidden flex-1 flex flex-col items-center justify-center px-8 py-12 text-center">
+      <p class="text-sm font-bold text-slate-700">Nenhum remédio cadastrado</p>
+      <p class="text-xs text-slate-500 mt-1">Toque em <strong>Novo Remédio</strong> para adicionar o primeiro medicamento.</p>
     </div>
 
-    <!-- Rodapé Obrigatório -->
-    <footer class="mt-auto py-5 px-6 bg-white/80 border-t border-gray-100 text-center sm:rounded-b-[32px]">
-      <p class="text-xs font-bold text-ink-300 tracking-wide">
-        criado por <span class="text-peach-500">LipeWave</span>
-      </p>
+    <!-- Rodapé -->
+    <footer class="mt-auto py-4 px-5 bg-white/70 border-t border-slate-200/60 text-center sm:rounded-b-[30px]">
+      <button
+        type="button"
+        id="footer-logout-btn"
+        class="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+      >
+        Sair / Trocar Senha da Casa
+      </button>
     </footer>
   </main>
 
-  <!-- Toast de Feedback -->
-  <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 fixed bottom-6 left-1/2 -translate-x-1/2 bg-ink-700 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap z-40">
-    Alteração salva!
+  <!-- ===================================================================== -->
+  <!-- TOAST DE FEEDBACK                                                     -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-200 fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap">
+    Salvo!
   </div>
 
-  <!-- Modal de Confirmação ao Dar Check ou Retirar o Check -->
-  <div id="check-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-ink-700/45 backdrop-blur-xs">
-    <div id="check-confirm-card" class="w-full max-w-[350px] bg-white rounded-3xl p-6 shadow-2xl border border-peach-100 text-center modal-card-enter">
-      <div id="check-modal-icon-wrap" class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center">
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CONFIRMAÇÃO DE CHECK / DESMARCAR CHECK                       -->
+  <!-- ===================================================================== -->
+  <div id="check-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-2xs">
+    <div class="w-full max-w-[360px] bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 text-center modal-animate">
+      <div id="check-modal-icon" class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </div>
 
-      <h2 id="check-modal-title" class="text-lg font-extrabold text-ink-700 leading-snug">
-        Deseja confirmar que deu este remédio?
-      </h2>
-      <p id="check-modal-subtitle" class="text-xs font-semibold text-ink-500 mt-1.5 leading-relaxed">
-        Será atualizado imediatamente no outro aparelho.
-      </p>
+      <h3 id="check-modal-title" class="text-base font-extrabold text-slate-800">Confirmar dose?</h3>
+      <p id="check-modal-desc" class="text-xs text-slate-500 mt-1.5 leading-relaxed"></p>
 
       <div class="mt-3.5 flex justify-center">
-        <div id="check-modal-color-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-[#D1FAE5]/70 border-[#34D399] text-emerald-900">
-          <span id="check-modal-color-square" class="w-4 h-4 rounded-md bg-[#D1FAE5] border border-[#34D399]"></span>
-          <span id="check-modal-color-text" class="text-xs font-extrabold">Identificação: Verde Bebê</span>
+        <div id="check-modal-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-[#D1FAE5] border-[#34D399] text-emerald-900">
+          <span id="check-modal-swatch" class="w-4 h-4 rounded-md bg-[#D1FAE5] border border-[#34D399]"></span>
+          <span id="check-modal-pill-text" class="text-xs font-bold">Verde Bebê</span>
         </div>
       </div>
 
       <div class="mt-6 flex items-center gap-2.5">
         <button
           type="button"
-          id="check-modal-cancel-btn"
-          class="flex-1 py-2.5 px-4 rounded-2xl bg-gray-100 hover:bg-gray-200/80 text-ink-700 text-xs font-extrabold transition-all active:scale-95 cursor-pointer"
+          id="check-modal-cancel"
+          class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
         >
           Cancelar
         </button>
         <button
           type="button"
-          id="check-modal-confirm-btn"
-          class="flex-1 py-2.5 px-4 rounded-2xl bg-mint-500 hover:bg-mint-400 text-white text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer"
+          id="check-modal-confirm"
+          class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           Confirmar
         </button>
@@ -527,55 +367,146 @@
     </div>
   </div>
 
-  <!-- Modal de Dupla Confirmação (2 Etapas) para Excluir ou Zerar -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-ink-700/45 backdrop-blur-xs">
-    <div id="confirm-modal-card" class="w-full max-w-[350px] bg-white rounded-3xl p-6 shadow-2xl border border-peach-100 text-center modal-card-enter">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-peach-50 text-peach-500 text-[11px] font-extrabold mb-3">
-        <span id="confirm-step-badge">Confirmação 1 de 2</span>
-      </div>
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: DUPLA CONFIRMAÇÃO (ZERAR DIA OU EXCLUIR REMÉDIO)             -->
+  <!-- ===================================================================== -->
+  <div id="double-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-2xs">
+    <div class="w-full max-w-[360px] bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 text-center modal-animate">
+      <span id="double-step-badge" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-3">
+        Etapa 1 de 2
+      </span>
 
-      <div id="confirm-icon-wrap" class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-peach-100 text-peach-500 flex items-center justify-center">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="8" x2="12" y2="12"/>
-          <line x1="12" y1="16" x2="12.01" y2="16"/>
-        </svg>
-      </div>
-
-      <h2 id="confirm-title" class="text-lg font-extrabold text-ink-700 leading-snug">
-        Deseja excluir este remédio?
-      </h2>
-      <p id="confirm-subtitle" class="text-xs font-semibold text-ink-500 mt-1.5 leading-relaxed">
-        Essa ação exige duas confirmações para evitar toques acidentais.
-      </p>
+      <h3 id="double-modal-title" class="text-base font-extrabold text-slate-800">Tem certeza?</h3>
+      <p id="double-modal-desc" class="text-xs text-slate-500 mt-1.5 leading-relaxed"></p>
 
       <div class="mt-6 flex items-center gap-2.5">
         <button
           type="button"
-          id="confirm-cancel-btn"
-          class="flex-1 py-2.5 px-4 rounded-2xl bg-gray-100 hover:bg-gray-200/80 text-ink-700 text-xs font-extrabold transition-all active:scale-95 cursor-pointer"
+          id="double-modal-cancel"
+          class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
         >
           Cancelar
         </button>
         <button
           type="button"
-          id="confirm-next-btn"
-          class="flex-1 py-2.5 px-4 rounded-2xl bg-peach-500 hover:bg-peach-400 text-white text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer"
+          id="double-modal-next"
+          class="flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
-          Sim, continuar
+          Continuar
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Firebase SDK (Modular v11 - Realtime Database) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getDatabase, ref, get, set, onValue, off } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: NOVO REMÉDIO                                                 -->
+  <!-- ===================================================================== -->
+  <div id="new-med-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-2xs">
+    <div class="w-full max-w-[380px] bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 modal-animate">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-slate-800">Novo Remédio</h3>
+        <button
+          type="button"
+          id="close-new-med-btn"
+          aria-label="Fechar janela"
+          class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
 
+      <form id="new-med-form" class="space-y-3.5">
+        <div>
+          <label for="new-med-name" class="block text-xs font-bold text-slate-700 mb-1">Nome do remédio</label>
+          <input
+            id="new-med-name"
+            type="text"
+            required
+            placeholder="Ex.: Prednisolona"
+            class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="new-med-dose" class="block text-xs font-bold text-slate-700 mb-1">Dosagem</label>
+            <input
+              id="new-med-dose"
+              type="text"
+              required
+              placeholder="Ex.: 1/2 comp."
+              class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="new-med-time" class="block text-xs font-bold text-slate-700 mb-1">Horário</label>
+            <input
+              id="new-med-time"
+              type="time"
+              required
+              value="08:00"
+              class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="new-med-frequency" class="block text-xs font-bold text-slate-700 mb-1">Frequência</label>
+          <select
+            id="new-med-frequency"
+            class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+          >
+            <option value="daily">Diário</option>
+            <option value="alternate">Dia sim, dia não</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="new-med-note" class="block text-xs font-bold text-slate-700">Observação (opcional)</label>
+            <span id="new-med-note-count" class="text-[11px] font-medium text-slate-400">0/25</span>
+          </div>
+          <input
+            id="new-med-note"
+            type="text"
+            maxlength="25"
+            placeholder="Obs. (até 25 caracteres)"
+            class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+          />
+        </div>
+
+        <div class="pt-2 flex items-center gap-2.5">
+          <button
+            type="button"
+            id="cancel-new-med-btn"
+            class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          >
+            Salvar Remédio
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT DO APLICATIVO                                       -->
+  <!-- ===================================================================== -->
+  <script>
     // =========================================================================
-    // CONFIGURAÇÃO DO SEU FIREBASE (COLE AQUI OS DADOS DO SEU PROJETO FIREBASE)
+    // 1. CONFIGURAÇÃO DO FIREBASE REALTIME DATABASE
+    // Cole abaixo os dados do seu projeto Firebase (Configurações do Projeto > Seus apps)
     // =========================================================================
+    
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCI1BVYpDOUH9-kcJmFB4Ga1qyaB1ANHtg",
       authDomain: "miaucare-gato.firebaseapp.com",
@@ -585,151 +516,44 @@
       messagingSenderId: "440797091781",
       appId: "1:440797091781:web:ff4b9f6bb3ab32dca69dac"
     };
+    
+    // =========================================================================
+    // 2. CHAVES DE ARMAZENAMENTO E ESTADO GLOBAL
+    // =========================================================================
+    const STORAGE_HASH_KEY = 'miaucare_sala_hash';
+    const STORAGE_ROLE_KEY = 'miaucare_quem_marca';
+    const STORAGE_LOCAL_DATA_PREFIX = 'miaucare_dados_locais_';
+
+    let db = null;
+    let isFirebaseActive = false;
+    let currentSalaHash = localStorage.getItem(STORAGE_HASH_KEY) || '';
+    let currentDbRef = null;
+    let currentRole = localStorage.getItem(STORAGE_ROLE_KEY) === 'pink' ? 'pink' : 'green';
+    let medications = [];
+    let currentCycleKey = '';
+    let noteDebounceTimers = {};
+    let toastTimer = null;
+
+    // Estados dos modais
+    let pendingCheckAction = null;
+    let pendingDoubleAction = null;
 
     // =========================================================================
-    // CONSTANTES E ESTADO DO APLICATIVO
+    // 3. FUNÇÕES DE DATA, RELÓGIO E CICLO DIÁRIO (RESET ÀS 02:00 AM)
     // =========================================================================
-    const SESSION_HASH_KEY = 'miaucare_sala_hash_v1';
-    const ROLE_STORAGE_KEY = 'miaucare_marcador_cor_v5';
-    const LOCAL_BACKUP_PREFIX = 'miaucare_local_data_';
-    const LAST_CYCLE_PREFIX = 'miaucare_ultimo_ciclo_2am_';
-
-    const HORARIOS_DISPONIVEIS = [
-      '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
-      '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
-      '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'
-    ];
-
-    const CARD_THEMES = [
-      {
-        id: 'peach',
-        bgIcon: 'bg-peach-100',
-        textIcon: 'text-peach-500',
-        badgeBg: 'bg-peach-50',
-        badgeText: 'text-peach-500',
-        borderHover: 'hover:border-peach-200',
-        iconType: 'pill'
-      },
-      {
-        id: 'lavender',
-        bgIcon: 'bg-lavender-100',
-        textIcon: 'text-lavender-500',
-        badgeBg: 'bg-lavender-50',
-        badgeText: 'text-lavender-500',
-        borderHover: 'hover:border-lavender-400/40',
-        iconType: 'drops'
-      },
-      {
-        id: 'mint',
-        bgIcon: 'bg-mint-100',
-        textIcon: 'text-mint-500',
-        badgeBg: 'bg-mint-50',
-        badgeText: 'text-mint-500',
-        borderHover: 'hover:border-mint-400/40',
-        iconType: 'syringe'
+    function getCycleDateKey(dateObj = new Date()) {
+      const adjusted = new Date(dateObj.getTime());
+      // Antes das 02:00 AM ainda pertence ao ciclo do dia anterior
+      if (adjusted.getHours() < 2) {
+        adjusted.setDate(adjusted.getDate() - 1);
       }
-    ];
-
-    const DEFAULT_MEDS = [
-      {
-        id: 'med-1',
-        nome: 'Vermífugo Drontal',
-        dosagem: '1/2 comprimido',
-        horario: '08:00',
-        concluido: false,
-        checkedBy: null,
-        checkedAt: null,
-        themeIndex: 0
-      },
-      {
-        id: 'med-2',
-        nome: 'Suplemento Vitamínico',
-        dosagem: '2 ml',
-        horario: '12:00',
-        concluido: false,
-        checkedBy: null,
-        checkedAt: null,
-        themeIndex: 2
-      },
-      {
-        id: 'med-3',
-        nome: 'Colírio Lubrificante',
-        dosagem: '2 gotas',
-        horario: '18:00',
-        concluido: false,
-        checkedBy: null,
-        checkedAt: null,
-        themeIndex: 1
-      }
-    ];
-
-    let rtdb = null;
-    let isFirebaseReady = false;
-    let currentSalaHash = localStorage.getItem(SESSION_HASH_KEY) || '';
-    let currentSalaRef = null;
-    let medicamentos = [];
-    let currentMarkerColor = normalizarCorMarcador(localStorage.getItem(ROLE_STORAGE_KEY));
-    let openDropdownId = null;
-    let toastTimeout = null;
-    let isAutoResetRunning = false;
-
-    let pendingCheckToggle = null;
-    let pendingConfirmAction = null;
-
-    // =========================================================================
-    // INICIALIZAÇÃO DO FIREBASE REALTIME DATABASE
-    // =========================================================================
-    function inicializarFirebase() {
-      const temConfig = Boolean(
-        FIREBASE_CONFIG &&
-        FIREBASE_CONFIG.apiKey &&
-        FIREBASE_CONFIG.databaseURL &&
-        FIREBASE_CONFIG.projectId
-      );
-
-      if (!temConfig) {
-        isFirebaseReady = false;
-        const banner = document.getElementById('firebase-pending-banner');
-        if (banner) banner.classList.remove('hidden');
-        return;
-      }
-
-      try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        rtdb = getDatabase(app);
-        isFirebaseReady = true;
-      } catch (erro) {
-        console.error('Erro ao iniciar Firebase:', erro);
-        isFirebaseReady = false;
-      }
+      const year = adjusted.getFullYear();
+      const month = String(adjusted.getMonth() + 1).padStart(2, '0');
+      const day = String(adjusted.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
     }
 
-    // =========================================================================
-    // CRIPTOGRAFIA SHA-256 DA SENHA COMPARTILHADA (64 CARACTERES HEX)
-    // =========================================================================
-    async function gerarHashSenha(senha) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(`miaucare::${senha.trim()}`);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    // =========================================================================
-    // UTILITÁRIOS DE COR, RELÓGIO E RESET AUTOMÁTICO ÀS 02:00 AM
-    // =========================================================================
-    function normalizarCorMarcador(valor) {
-      if (valor === 'babypink' || valor === 'pink') {
-        return 'babypink';
-      }
-      return 'babygreen';
-    }
-
-    function obterNomeCor(cor) {
-      return cor === 'babypink' ? 'Rosa Claro' : 'Verde Bebê';
-    }
-
-    function formatarHoraAtual(dateObj = new Date()) {
+    function formatClock(dateObj = new Date()) {
       return dateObj.toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit',
@@ -737,822 +561,509 @@
       });
     }
 
-    function formatarHoraCurta(dateObj = new Date()) {
+    function formatShortTime(dateObj = new Date()) {
       return dateObj.toLocaleTimeString('pt-BR', {
         hour: '2-digit',
         minute: '2-digit'
       });
     }
 
-    /**
-     * Identificador do ciclo diário considerando a virada às 02:00 AM.
-     * Entre 00:00 e 01:59 ainda pertence ao ciclo do dia anterior.
-     */
-    function obterIdentificadorCiclo2AM(agora = new Date()) {
-      const ajustado = new Date(agora.getTime());
-      if (ajustado.getHours() < 2) {
-        ajustado.setDate(ajustado.getDate() - 1);
-      }
-      const ano = ajustado.getFullYear();
-      const mes = String(ajustado.getMonth() + 1).padStart(2, '0');
-      const dia = String(ajustado.getDate()).padStart(2, '0');
-      return `${ano}-${mes}-${dia}`;
-    }
-
-    function atualizarRelogioUI() {
-      const clockText = document.getElementById('live-clock-text');
-      if (clockText) {
-        clockText.textContent = formatarHoraAtual(new Date());
-      }
-    }
-
-    async function verificarResetAutomatico2AM(remotoCycleId = null) {
-      if (!currentSalaHash || isAutoResetRunning) return false;
-
-      const cicloAtual = obterIdentificadorCiclo2AM(new Date());
-      const storageCycleKey = LAST_CYCLE_PREFIX + currentSalaHash;
-      const cicloSalvo = remotoCycleId || localStorage.getItem(storageCycleKey) || cicloAtual;
-
-      if (cicloSalvo !== cicloAtual) {
-        isAutoResetRunning = true;
-        try {
-          localStorage.setItem(storageCycleKey, cicloAtual);
-          const haviaMarcados = medicamentos.some((m) => m.concluido);
-
-          medicamentos.forEach((m) => {
-            m.concluido = false;
-            m.checkedBy = null;
-            m.checkedAt = null;
-          });
-
-          renderizarLista();
-          await salvarDados(cicloAtual);
-
-          if (haviaMarcados) {
-            mostrarToast('Novo dia (02:00)! Marcações zeradas automaticamente 🌙✨');
-          }
-          return true;
-        } finally {
-          isAutoResetRunning = false;
-        }
-      }
-
-      localStorage.setItem(storageCycleKey, cicloAtual);
-      return false;
-    }
-
-    function atualizarIndicadorSync(estado, textoCustom = null) {
-      const dot = document.getElementById('sync-dot');
-      const label = document.getElementById('sync-status-text');
-      const btn = document.getElementById('sync-status-btn');
-      if (!dot || !label || !btn) return;
-
-      dot.classList.remove('sync-pulse', 'bg-mint-500', 'bg-peach-500', 'bg-lavender-500');
-      btn.classList.remove(
-        'bg-mint-50', 'text-mint-500', 'border-mint-100',
-        'bg-peach-50', 'text-peach-500', 'border-peach-100',
-        'bg-lavender-50', 'text-lavender-500', 'border-lavender-100'
-      );
-
-      if (estado === 'syncing') {
-        dot.classList.add('bg-peach-500', 'sync-pulse');
-        btn.classList.add('bg-peach-50', 'text-peach-500', 'border-peach-100');
-        label.textContent = textoCustom || 'Atualizando...';
-      } else if (estado === 'local') {
-        dot.classList.add('bg-lavender-500');
-        btn.classList.add('bg-lavender-50', 'text-lavender-500', 'border-lavender-100');
-        label.textContent = textoCustom || 'Modo local';
-      } else {
-        dot.classList.add('bg-mint-500');
-        btn.classList.add('bg-mint-50', 'text-mint-500', 'border-mint-100');
-        label.textContent = textoCustom || 'Sincronizado';
-      }
-    }
-
-    // =========================================================================
-    // SELETOR DE COR ("QUEM MARCA": VERDE BEBÊ OU ROSA CLARO)
-    // =========================================================================
-    function selecionarCorMarcador(novaCor, exibirToast = false) {
-      currentMarkerColor = normalizarCorMarcador(novaCor);
-      localStorage.setItem(ROLE_STORAGE_KEY, currentMarkerColor);
-
-      const btnGreen = document.getElementById('btn-select-babygreen');
-      const btnPink = document.getElementById('btn-select-babypink');
-      const iconGreen = document.getElementById('icon-check-babygreen');
-      const iconPink = document.getElementById('icon-check-babypink');
-      const roleLabel = document.getElementById('active-role-label');
-
-      const isGreen = currentMarkerColor === 'babygreen';
-
-      if (btnGreen && btnPink) {
-        if (isGreen) {
-          btnGreen.classList.add('role-square-active');
-          btnGreen.classList.remove('role-square-inactive');
-          btnGreen.setAttribute('aria-pressed', 'true');
-
-          btnPink.classList.add('role-square-inactive');
-          btnPink.classList.remove('role-square-active');
-          btnPink.setAttribute('aria-pressed', 'false');
-        } else {
-          btnPink.classList.add('role-square-active');
-          btnPink.classList.remove('role-square-inactive');
-          btnPink.setAttribute('aria-pressed', 'true');
-
-          btnGreen.classList.add('role-square-inactive');
-          btnGreen.classList.remove('role-square-active');
-          btnGreen.setAttribute('aria-pressed', 'false');
-        }
-      }
-
-      if (iconGreen) iconGreen.style.opacity = isGreen ? '1' : '0';
-      if (iconPink) iconPink.style.opacity = isGreen ? '0' : '1';
-
-      if (roleLabel) {
-        if (isGreen) {
-          roleLabel.textContent = 'Verde Bebê';
-          roleLabel.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-[#D1FAE5]/80 text-emerald-900 border border-[#34D399]';
-        } else {
-          roleLabel.textContent = 'Rosa Claro';
-          roleLabel.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-[#FCE7F3]/80 text-pink-900 border border-[#F472B6]';
-        }
-      }
-
-      if (exibirToast) {
-        mostrarToast(`Identificação selecionada: ${obterNomeCor(currentMarkerColor)}`);
-      }
-    }
-
-    // =========================================================================
-    // SINCRONIZAÇÃO COM FIREBASE REALTIME DATABASE + FALLBACK LOCAL
-    // =========================================================================
-    function normalizarListaItens(listaBruta) {
-      if (!Array.isArray(listaBruta)) return [];
-      return listaBruta.map((item, idx) => ({
-        id: item.id || `med-${idx}-${Date.now()}`,
-        nome: item.nome || 'Remédio',
-        dosagem: item.dosagem || '1 dose',
-        horario: item.horario || '08:00',
-        concluido: Boolean(item.concluido),
-        checkedBy: item.concluido && item.checkedBy ? normalizarCorMarcador(item.checkedBy) : null,
-        checkedAt: item.concluido ? (item.checkedAt || null) : null,
-        themeIndex: typeof item.themeIndex === 'number' ? item.themeIndex : idx % CARD_THEMES.length
-      }));
-    }
-
-    function carregarFallbackLocal() {
-      try {
-        const raw = localStorage.getItem(LOCAL_BACKUP_PREFIX + currentSalaHash);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.items)) {
-            return {
-              items: normalizarListaItens(parsed.items),
-              cycleId: parsed.cycleId || null
-            };
-          }
-        }
-      } catch (e) {
-        console.warn('Erro ao ler dados locais:', e);
-      }
-      return {
-        items: DEFAULT_MEDS.map((m) => ({ ...m })),
-        cycleId: null
-      };
-    }
-
-    function salvarFallbackLocal(cycleId) {
-      try {
-        localStorage.setItem(
-          LOCAL_BACKUP_PREFIX + currentSalaHash,
-          JSON.stringify({
-            cycleId,
-            updatedAt: new Date().toISOString(),
-            items: medicamentos
-          })
-        );
-      } catch (e) {
-        console.warn('Erro ao salvar dados locais:', e);
-      }
-    }
-
-    async function conectarSalaCompartilhada(salaHash) {
-      currentSalaHash = salaHash;
-      localStorage.setItem(SESSION_HASH_KEY, salaHash);
-
-      const fallback = carregarFallbackLocal();
-      medicamentos = fallback.items;
-      await verificarResetAutomatico2AM(fallback.cycleId);
-      renderizarLista();
-
-      if (!isFirebaseReady || !rtdb) {
-        atualizarIndicadorSync('local', 'Modo local');
-        return;
-      }
-
-      if (currentSalaRef) {
-        off(currentSalaRef);
-      }
-
-      currentSalaRef = ref(rtdb, `miaucare_salas/${salaHash}`);
-      atualizarIndicadorSync('syncing', 'Conectando...');
-
-      onValue(
-        currentSalaRef,
-        async (snapshot) => {
-          if (snapshot.exists()) {
-            const dados = snapshot.val();
-            if (Array.isArray(dados.items)) {
-              medicamentos = normalizarListaItens(dados.items);
-              const cycleAtual = dados.cycleId || obterIdentificadorCiclo2AM();
-              salvarFallbackLocal(cycleAtual);
-
-              const resetado = await verificarResetAutomatico2AM(dados.cycleId || null);
-              if (!resetado) {
-                renderizarLista();
-                atualizarIndicadorSync('synced', `Sincronizado (${formatarHoraCurta()})`);
-              }
-              return;
-            }
-          }
-
-          // Primeiro acesso nesta sala: cria a lista inicial no Firebase
-          const cicloInicial = obterIdentificadorCiclo2AM();
-          await salvarDados(cicloInicial);
-          renderizarLista();
-          atualizarIndicadorSync('synced', `Sincronizado (${formatarHoraCurta()})`);
-        },
-        (erro) => {
-          console.error('Erro na sincronização em tempo real:', erro);
-          atualizarIndicadorSync('local', 'Erro de rede (local)');
-        }
-      );
-    }
-
-    async function atualizarAoAbrirOuFocarApp() {
-      if (!currentSalaHash) return;
-      atualizarRelogioUI();
-      atualizarIndicadorSync('syncing', 'Atualizando...');
-
-      if (!isFirebaseReady || !rtdb || !currentSalaRef) {
-        const localData = carregarFallbackLocal();
-        medicamentos = localData.items;
-        const resetado = await verificarResetAutomatico2AM(localData.cycleId);
-        if (!resetado) renderizarLista();
-        atualizarIndicadorSync('local', 'Modo local');
-        return;
-      }
-
-      try {
-        const snapshot = await get(currentSalaRef);
-        if (snapshot.exists()) {
-          const dados = snapshot.val();
-          if (Array.isArray(dados.items)) {
-            medicamentos = normalizarListaItens(dados.items);
-            salvarFallbackLocal(dados.cycleId || obterIdentificadorCiclo2AM());
-            const resetado = await verificarResetAutomatico2AM(dados.cycleId || null);
-            if (!resetado) renderizarLista();
-          }
-        } else {
-          await verificarResetAutomatico2AM();
-        }
-        atualizarIndicadorSync('synced', `Atualizado ${formatarHoraCurta()}`);
-      } catch (erro) {
-        console.error('Erro ao buscar dados ao abrir app:', erro);
-        atualizarIndicadorSync('local', 'Erro de rede (local)');
-      }
-    }
-
-    async function salvarDados(cycleIdOverride = null) {
-      if (!currentSalaHash) return;
-      const cycleId = cycleIdOverride || obterIdentificadorCiclo2AM();
-      salvarFallbackLocal(cycleId);
-
-      if (!isFirebaseReady || !rtdb || !currentSalaRef) {
-        atualizarIndicadorSync('local', 'Salvo localmente');
-        return;
-      }
-
-      try {
-        atualizarIndicadorSync('syncing', 'Salvando...');
-        await set(currentSalaRef, {
-          cycleId,
-          updatedBy: currentMarkerColor,
-          updatedAt: new Date().toISOString(),
-          items: medicamentos
-        });
-        atualizarIndicadorSync('synced', `Sincronizado ${formatarHoraCurta()}`);
-      } catch (erro) {
-        console.error('Erro ao gravar no Firebase:', erro);
-        atualizarIndicadorSync('local', 'Falha ao enviar');
-        mostrarToast('Erro ao sincronizar. Verifique as regras do Firebase.');
-      }
-    }
-
-    // =========================================================================
-    // CONTROLE DE TELAS (LOGIN POR SENHA COMPARTILHADA <-> APP PRINCIPAL)
-    // =========================================================================
-    async function entrarNoApp(salaHash) {
-      const loginScreen = document.getElementById('login-screen');
-      const appFrame = document.getElementById('app-frame');
-
-      loginScreen.classList.add('hidden');
-      appFrame.classList.remove('hidden');
-
-      selecionarCorMarcador(currentMarkerColor, false);
-      await conectarSalaCompartilhada(salaHash);
-    }
-
-    function sairDaSala() {
-      if (currentSalaRef) {
-        off(currentSalaRef);
-        currentSalaRef = null;
-      }
-      currentSalaHash = '';
-      localStorage.removeItem(SESSION_HASH_KEY);
-
-      const loginScreen = document.getElementById('login-screen');
-      const appFrame = document.getElementById('app-frame');
-      const passInput = document.getElementById('shared-password-input');
-
-      appFrame.classList.add('hidden');
-      loginScreen.classList.remove('hidden');
-      if (passInput) passInput.value = '';
-    }
-
-    // =========================================================================
-    // MODAL DE CONFIRMAÇÃO AO DAR CHECK OU RETIRAR O CHECK
-    // =========================================================================
-    function abrirModalConfirmacaoCheck(medId) {
-      const med = medicamentos.find((m) => m.id === medId);
-      if (!med) return;
-
-      const willCheck = !med.concluido;
-      pendingCheckToggle = { medId, willCheck };
-
-      const modal = document.getElementById('check-confirm-modal');
-      const card = document.getElementById('check-confirm-card');
-      const iconWrap = document.getElementById('check-modal-icon-wrap');
-      const titleEl = document.getElementById('check-modal-title');
-      const subtitleEl = document.getElementById('check-modal-subtitle');
-      const colorBadge = document.getElementById('check-modal-color-badge');
-      const colorSquare = document.getElementById('check-modal-color-square');
-      const colorText = document.getElementById('check-modal-color-text');
-      const confirmBtn = document.getElementById('check-modal-confirm-btn');
-
-      card.classList.remove('modal-card-enter');
-      void card.offsetWidth;
-      card.classList.add('modal-card-enter');
-
-      if (willCheck) {
-        const isGreen = currentMarkerColor === 'babygreen';
-        iconWrap.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-mint-100 text-mint-500 flex items-center justify-center';
-        iconWrap.innerHTML = `
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        `;
-        titleEl.textContent = `Deseja confirmar que deu ${med.nome}?`;
-        subtitleEl.textContent = `Dose: ${med.dosagem} (${med.horario}). Será atualizado no outro aparelho.`;
-
-        if (isGreen) {
-          colorBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-[#D1FAE5]/75 border-[#34D399] text-emerald-900';
-          colorSquare.className = 'w-4 h-4 rounded-md bg-[#D1FAE5] border border-[#34D399] shrink-0';
-          colorText.textContent = 'Identificação: Verde Bebê';
-        } else {
-          colorBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-[#FCE7F3]/75 border-[#F472B6] text-pink-900';
-          colorSquare.className = 'w-4 h-4 rounded-md bg-[#FCE7F3] border border-[#F472B6] shrink-0';
-          colorText.textContent = 'Identificação: Rosa Claro';
-        }
-
-        confirmBtn.textContent = 'Confirmar dose';
-        confirmBtn.className = 'flex-1 py-2.5 px-4 rounded-2xl bg-mint-500 hover:bg-mint-400 text-white text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer';
-      } else {
-        const corAnterior = normalizarCorMarcador(med.checkedBy);
-        const isAnteriorGreen = corAnterior === 'babygreen';
-
-        iconWrap.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-peach-100 text-peach-500 flex items-center justify-center';
-        iconWrap.innerHTML = `
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-            <path d="M3 3v5h5"/>
-          </svg>
-        `;
-        titleEl.textContent = `Deseja retirar o check de ${med.nome}?`;
-        subtitleEl.textContent = 'O campo de identificação será limpo e o remédio voltará a ficar em aberto.';
-
-        if (isAnteriorGreen) {
-          colorBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-[#D1FAE5]/75 border-[#34D399] text-emerald-900';
-          colorSquare.className = 'w-4 h-4 rounded-md bg-[#D1FAE5] border border-[#34D399] shrink-0';
-          colorText.textContent = `Marcado com: Verde Bebê${med.checkedAt ? ` (${med.checkedAt})` : ''}`;
-        } else {
-          colorBadge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-[#FCE7F3]/75 border-[#F472B6] text-pink-900';
-          colorSquare.className = 'w-4 h-4 rounded-md bg-[#FCE7F3] border border-[#F472B6] shrink-0';
-          colorText.textContent = `Marcado com: Rosa Claro${med.checkedAt ? ` (${med.checkedAt})` : ''}`;
-        }
-
-        confirmBtn.textContent = 'Retirar check';
-        confirmBtn.className = 'flex-1 py-2.5 px-4 rounded-2xl bg-peach-500 hover:bg-peach-400 text-white text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer';
-      }
-
-      modal.classList.remove('hidden');
-    }
-
-    function fecharModalConfirmacaoCheck() {
-      pendingCheckToggle = null;
-      document.getElementById('check-confirm-modal').classList.add('hidden');
-    }
-
-    async function confirmarToggleCheck() {
-      if (!pendingCheckToggle) return;
-      const { medId, willCheck } = pendingCheckToggle;
-      fecharModalConfirmacaoCheck();
-
-      const med = medicamentos.find((m) => m.id === medId);
-      if (!med) return;
-
-      med.concluido = willCheck;
-      if (willCheck) {
-        med.checkedBy = currentMarkerColor;
-        med.checkedAt = formatarHoraCurta();
-      } else {
-        med.checkedBy = null;
-        med.checkedAt = null;
-      }
-
-      renderizarLista();
-      await salvarDados();
-
-      const listaEl = document.getElementById('meds-list');
-      const novoBtn = listaEl.querySelector(`[data-action="toggle-check"][data-id="${medId}"]`);
-      if (novoBtn) novoBtn.classList.add('check-animate');
-
-      if (willCheck) {
-        mostrarToast(`"${med.nome}" marcado (${obterNomeCor(currentMarkerColor)})! 🐾`);
-      } else {
-        mostrarToast(`Check retirado de "${med.nome}"`);
-      }
-    }
-
-    // =========================================================================
-    // MODAL DE DUPLA CONFIRMAÇÃO (2 ETAPAS PARA EXCLUIR OU ZERAR)
-    // =========================================================================
-    function abrirModalDuplaConfirmacao(type, medId = null, medName = '') {
-      pendingConfirmAction = { type, step: 1, medId, medName };
-      atualizarModalDuplaConfirmacaoUI();
-      document.getElementById('confirm-modal').classList.remove('hidden');
-    }
-
-    function fecharModalDuplaConfirmacao() {
-      pendingConfirmAction = null;
-      document.getElementById('confirm-modal').classList.add('hidden');
-    }
-
-    function atualizarModalDuplaConfirmacaoUI() {
-      if (!pendingConfirmAction) return;
-
-      const stepBadge = document.getElementById('confirm-step-badge');
-      const iconWrap = document.getElementById('confirm-icon-wrap');
-      const titleEl = document.getElementById('confirm-title');
-      const subtitleEl = document.getElementById('confirm-subtitle');
-      const cancelBtn = document.getElementById('confirm-cancel-btn');
-      const nextBtn = document.getElementById('confirm-next-btn');
-      const cardEl = document.getElementById('confirm-modal-card');
-
-      cardEl.classList.remove('modal-card-enter');
-      void cardEl.offsetWidth;
-      cardEl.classList.add('modal-card-enter');
-
-      const isDelete = pendingConfirmAction.type === 'delete';
-      const isStep1 = pendingConfirmAction.step === 1;
-
-      stepBadge.textContent = isStep1 ? 'Confirmação 1 de 2' : 'Confirmação 2 de 2';
-
-      if (isStep1) {
-        stepBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-peach-50 text-peach-500 text-[11px] font-extrabold mb-3';
-        iconWrap.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-peach-100 text-peach-500 flex items-center justify-center';
-        cancelBtn.textContent = 'Cancelar';
-        nextBtn.textContent = 'Sim, continuar';
-        nextBtn.className = 'flex-1 py-2.5 px-4 rounded-2xl bg-peach-500 hover:bg-peach-400 text-white text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer';
-
-        if (isDelete) {
-          titleEl.textContent = 'Deseja excluir este remédio?';
-          subtitleEl.textContent = pendingConfirmAction.medName
-            ? `Item selecionado: "${pendingConfirmAction.medName}".`
-            : 'Este medicamento será removido da lista compartilhada.';
-        } else {
-          titleEl.textContent = 'Deseja zerar todas as marcações de hoje?';
-          subtitleEl.textContent = 'Todos os quadrados marcados voltarão a ficar em aberto.';
-        }
-      } else {
-        stepBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-500 text-[11px] font-extrabold mb-3';
-        iconWrap.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center';
-        cancelBtn.textContent = 'Voltar';
-        nextBtn.className = 'flex-1 py-2.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-extrabold shadow-sm transition-all active:scale-95 cursor-pointer';
-
-        if (isDelete) {
-          titleEl.textContent = 'Será excluído permanentemente, confirma mesmo?';
-          subtitleEl.textContent = 'Não será possível desfazer esta exclusão depois.';
-          nextBtn.textContent = 'Excluir definitivamente';
-        } else {
-          titleEl.textContent = 'Todas as marcações serão zeradas, confirma mesmo?';
-          subtitleEl.textContent = 'Os dois aparelhos verão todas as doses desmarcadas.';
-          nextBtn.textContent = 'Zerar definitivamente';
-        }
-      }
-    }
-
-    async function executarAcaoConfirmada() {
-      if (!pendingConfirmAction) return;
-      const { type, medId } = pendingConfirmAction;
-      fecharModalDuplaConfirmacao();
-
-      if (type === 'delete' && medId) {
-        const med = medicamentos.find((m) => m.id === medId);
-        medicamentos = medicamentos.filter((m) => m.id !== medId);
-        if (openDropdownId === medId) openDropdownId = null;
-        renderizarLista();
-        await salvarDados();
-        if (med) mostrarToast(`"${med.nome}" excluído`);
-      } else if (type === 'reset') {
-        medicamentos.forEach((m) => {
-          m.concluido = false;
-          m.checkedBy = null;
-          m.checkedAt = null;
-        });
-        openDropdownId = null;
-        renderizarLista();
-        await salvarDados();
-        mostrarToast('Todas as marcações foram zeradas! ☀️');
-      }
-    }
-
-    // =========================================================================
-    // ÍCONES SVG FLAT E RENDERIZAÇÃO DOS CARTÕES
-    // =========================================================================
-    function getFlatMedIcon(type) {
-      if (type === 'drops') {
-        return `
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-            <path d="M10 14a2 2 0 0 0 2 2"/>
-          </svg>
-        `;
-      }
-      if (type === 'syringe') {
-        return `
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m18 2 4 4"/>
-            <path d="m17 7 3-3"/>
-            <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/>
-            <path d="m9 11 4 4"/>
-            <path d="m5 19-3 3"/>
-            <path d="m14 4 6 6"/>
-          </svg>
-        `;
-      }
-      return `
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
-          <path d="m8.5 8.5 7 7"/>
-        </svg>
-      `;
-    }
-
-    function mostrarToast(mensagem) {
-      const toast = document.getElementById('toast');
-      toast.textContent = mensagem;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function atualizarProgresso() {
-      const total = medicamentos.length;
-      const concluidos = medicamentos.filter((m) => m.concluido).length;
-      const porcentagem = total === 0 ? 0 : Math.round((concluidos / total) * 100);
-
-      const progressText = document.getElementById('progress-text');
-      const progressBar = document.getElementById('progress-bar');
-
-      progressText.textContent = `${concluidos} de ${total} concluído${concluidos === 1 ? '' : 's'}`;
-      progressBar.style.width = `${porcentagem}%`;
-
-      if (total > 0 && concluidos === total) {
-        progressText.classList.add('bg-mint-500', 'text-white');
-        progressText.classList.remove('bg-mint-50', 'text-mint-500');
-      } else {
-        progressText.classList.remove('bg-mint-500', 'text-white');
-        progressText.classList.add('bg-mint-50', 'text-mint-500');
-      }
-    }
-
-    function renderizarLista(animarNovoId = null) {
-      const listaEl = document.getElementById('meds-list');
-      const emptyEl = document.getElementById('empty-state');
-
-      atualizarProgresso();
-
-      if (medicamentos.length === 0) {
-        listaEl.classList.add('hidden');
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-
-      listaEl.classList.remove('hidden');
-      emptyEl.classList.add('hidden');
-      listaEl.innerHTML = '';
-
-      medicamentos.forEach((med) => {
-        const theme = CARD_THEMES[med.themeIndex % CARD_THEMES.length];
-        const isChecked = Boolean(med.concluido);
-        const isDropdownOpen = openDropdownId === med.id;
-        const corMarcador = isChecked && med.checkedBy ? normalizarCorMarcador(med.checkedBy) : null;
-        const horaMarcacao = med.checkedAt ? ` às ${med.checkedAt}` : '';
-
-        // Campo bloqueado (pointer-events-none) identificando quem deu o remédio
-        const campoIdentificacaoHtml = isChecked && corMarcador
-          ? `
-            <div
-              aria-readonly="true"
-              title="Bloqueado enquanto marcado. Retire o check para limpar."
-              class="pointer-events-none select-none inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border ${
-                corMarcador === 'babypink'
-                  ? 'bg-[#FCE7F3]/70 border-[#F472B6] text-pink-900'
-                  : 'bg-[#D1FAE5]/70 border-[#34D399] text-emerald-900'
-              }"
-            >
-              <span
-                class="w-4 h-4 rounded-md shrink-0 border shadow-2xs ${
-                  corMarcador === 'babypink'
-                    ? 'bg-[#FCE7F3] border-[#F472B6]'
-                    : 'bg-[#D1FAE5] border-[#34D399]'
-                }"
-              ></span>
-              <span class="text-[11px] font-extrabold leading-none">
-                Dado${escapeHtml(horaMarcacao)}
-              </span>
-            </div>
-          `
-          : `
-            <div
-              aria-readonly="true"
-              class="pointer-events-none select-none inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-dashed border-gray-200 bg-gray-50/70 text-ink-300"
-            >
-              <span class="w-4 h-4 rounded-md border border-dashed border-gray-300 bg-white/80 shrink-0"></span>
-              <span class="text-[11px] font-bold leading-none">Aguardando</span>
-            </div>
-          `;
-
-        const card = document.createElement('article');
-        card.dataset.id = med.id;
-        card.className = `
-          relative bg-white rounded-3xl p-4 sm:p-5 border transition-all duration-300
-          ${isChecked
-            ? 'is-checked border-mint-400/50 bg-mint-50/25 shadow-sm'
-            : `border-gray-100 ${theme.borderHover} shadow-[0_8px_24px_-6px_rgba(61,58,75,0.07)]`
-          }
-          ${animarNovoId === med.id ? 'card-enter' : ''}
-        `;
-
-        const opcoesHorarioHtml = HORARIOS_DISPONIVEIS.map((hora) => {
-          const selecionada = hora === med.horario;
-          return `
-            <button
-              type="button"
-              data-action="select-time"
-              data-id="${med.id}"
-              data-time="${hora}"
-              class="w-full text-left px-3 py-2 text-xs font-bold rounded-xl flex items-center justify-between transition-colors
-                ${selecionada
-                  ? 'bg-peach-500 text-white'
-                  : 'text-ink-700 hover:bg-peach-50 hover:text-peach-500'
-                }"
-            >
-              <span>${hora}</span>
-              ${selecionada ? '<span>✓</span>' : ''}
-            </button>
-          `;
-        }).join('');
-
-        card.innerHTML = `
-          <div class="flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-2xl ${isChecked ? 'bg-mint-100 text-mint-500' : `${theme.bgIcon} ${theme.textIcon}`} flex items-center justify-center shrink-0 transition-colors duration-300 mt-0.5">
-              ${getFlatMedIcon(theme.iconType)}
-            </div>
-
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <div class="relative flex-1 min-w-0">
-                  <input
-                    type="text"
-                    value="${escapeHtml(med.nome)}"
-                    placeholder="Nome do remédio..."
-                    aria-label="Nome do remédio"
-                    data-action="edit-name"
-                    data-id="${med.id}"
-                    class="w-full bg-transparent text-base font-extrabold ${isChecked ? 'text-ink-300 line-through' : 'text-ink-700'} focus:text-ink-700 focus:no-underline focus:bg-peach-50/70 rounded-xl px-2 py-1 -ml-2 outline-none transition-all truncate"
-                  />
-                </div>
-
-                <button
-                  type="button"
-                  data-action="delete-med"
-                  data-id="${med.id}"
-                  title="Remover remédio"
-                  class="p-1.5 rounded-xl text-gray-300 hover:text-rose-500 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer"
-                >
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 6h18"/>
-                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
-                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                  </svg>
-                </button>
-              </div>
-
-              <!-- Campo de identificação bloqueado -->
-              <div class="mt-2">
-                ${campoIdentificacaoHtml}
-              </div>
-
-              <!-- Dosagem Editável + Seletor de Horário + Quadrado de Check -->
-              <div class="mt-3 flex items-center justify-between gap-2 pt-2.5 border-t border-gray-100/90">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <label class="group flex items-center gap-1.5 bg-gray-50/90 hover:bg-peach-50/70 focus-within:bg-peach-50 focus-within:ring-2 focus-within:ring-peach-200 px-2.5 py-1.5 rounded-xl border border-gray-200/60 transition-all cursor-text">
-                    <svg class="w-3.5 h-3.5 text-ink-300 group-focus-within:text-peach-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 20h9"/>
-                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
-                    </svg>
-                    <input
-                      type="text"
-                      value="${escapeHtml(med.dosagem)}"
-                      placeholder="Dosagem"
-                      aria-label="Dosagem do remédio"
-                      data-action="edit-dosage"
-                      data-id="${med.id}"
-                      class="w-24 sm:w-28 bg-transparent text-xs font-bold text-ink-700 outline-none placeholder:text-ink-300"
-                    />
-                  </label>
-
-                  <div class="relative">
-                    <button
-                      type="button"
-                      data-action="toggle-time"
-                      data-id="${med.id}"
-                      aria-expanded="${isDropdownOpen}"
-                      class="flex items-center gap-1.5 ${theme.badgeBg} ${theme.badgeText} hover:brightness-95 px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition-all active:scale-95 cursor-pointer border border-transparent focus:border-current/20"
-                    >
-                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
-                      </svg>
-                      <span>${med.horario}</span>
-                      <svg class="w-3 h-3 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m6 9 6 6 6-6"/>
-                      </svg>
-                    </button>
-
-                    <div
-                      class="time-dropdown ${isDropdownOpen ? 'open' : 'closed'} absolute left-0 sm:left-auto sm:right-0 mt-2 w-32 max-h-48 overflow-y-auto app-scroll bg-white rounded-2xl p-1.5 shadow-[0_12px_32px_rgba(61,58,75,0.18)] border border-gray-100 z-20 space-y-0.5"
-                    >
-                      ${opcoesHorarioHtml}
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked="${isChecked}"
-                  aria-label="Marcar ${escapeHtml(med.nome)} como administrado"
-                  data-action="toggle-check"
-                  data-id="${med.id}"
-                  class="check-btn w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 cursor-pointer border-2
-                    ${isChecked
-                      ? 'bg-mint-500 border-mint-500 text-white shadow-[0_4px_12px_rgba(61,174,123,0.35)]'
-                      : 'bg-cream border-gray-200 hover:border-mint-400 text-transparent hover:bg-mint-50/50'
-                    }"
-                >
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline class="check-stroke" points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-
-        listaEl.appendChild(card);
+    function formatFullDate(dateObj = new Date()) {
+      return dateObj.toLocaleDateString('pt-BR', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
       });
     }
 
+    function updateClockAndDate() {
+      const now = new Date();
+      const clockEl = document.getElementById('live-clock');
+      const dateEl = document.getElementById('live-date');
+      if (clockEl) clockEl.textContent = formatClock(now);
+      if (dateEl) dateEl.textContent = formatFullDate(now);
+    }
+
+    function isAlternateDueToday(anchorDateStr) {
+      if (!anchorDateStr || typeof anchorDateStr !== 'string') return true;
+      const todayKey = getCycleDateKey(new Date());
+      const parts1 = anchorDateStr.split('-').map(Number);
+      const parts2 = todayKey.split('-').map(Number);
+      if (parts1.length !== 3 || parts2.length !== 3) return true;
+
+      const utcAnchor = Date.UTC(parts1[0], parts1[1] - 1, parts1[2]);
+      const utcToday = Date.UTC(parts2[0], parts2[1] - 1, parts2[2]);
+      const diffDays = Math.floor((utcToday - utcAnchor) / 86400000);
+      return Math.abs(diffDays) % 2 === 0;
+    }
+
+    function getPreviousDateKey(dateKeyStr) {
+      const parts = dateKeyStr.split('-').map(Number);
+      const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      d.setUTCDate(d.getUTCDate() - 1);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // =========================================================================
+    // 4. REMÉDIOS PADRÃO (CARREGADOS QUANDO A SALA AINDA NÃO EXISTE)
+    // =========================================================================
+    function createDefaultMedications() {
+      const todayAnchor = getCycleDateKey(new Date());
+      return [
+        {
+          id: 'med-mitz',
+          name: 'Mitz',
+          dose: '1/2 comprimido',
+          time: '08:00',
+          frequency: 'alternate',
+          anchorDate: todayAnchor,
+          note: '',
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        },
+        {
+          id: 'med-foli-b',
+          name: 'Foli-B',
+          dose: '0,3 ml',
+          time: '09:00',
+          frequency: 'daily',
+          anchorDate: todayAnchor,
+          note: '',
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        },
+        {
+          id: 'med-gabapentina',
+          name: 'Gabapentina',
+          dose: '1 pump',
+          time: '12:00',
+          frequency: 'daily',
+          anchorDate: todayAnchor,
+          note: '',
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        },
+        {
+          id: 'med-artrotabs',
+          name: 'Artrotabs',
+          dose: '1 dedo',
+          time: '16:00',
+          frequency: 'daily',
+          anchorDate: todayAnchor,
+          note: '',
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        },
+        {
+          id: 'med-varenzin',
+          name: 'Varenzin',
+          dose: '0,5ml',
+          time: '20:00',
+          frequency: 'daily',
+          anchorDate: todayAnchor,
+          note: '',
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        },
+        {
+          id: 'med-pepsamar',
+          name: 'Pepsamar',
+          dose: '1/4 comprimido',
+          time: '22:00',
+          frequency: 'daily',
+          anchorDate: todayAnchor,
+          note: '',
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        }
+      ];
+    }
+
+    // =========================================================================
+    // 5. HASH SHA-256 (WEB CRYPTO API + FALLBACK PURO EM JAVASCRIPT)
+    // =========================================================================
+    function sha256PureJS(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) {
+            isComposite[i] = candidate;
+          }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += '\x80';
+      while ((ascii.length % 64) - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      for (let j = 0; j < words.length; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15];
+          const w2 = w[i - 2];
+          const a = hash[0];
+          const e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+
+        for (let i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+      }
+
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function hashPasswordSHA256(password) {
+      const normalized = `miaucare::${String(password || '').trim()}`;
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const encoder = new TextEncoder();
+          const data = encoder.encode(normalized);
+          const digest = await window.crypto.subtle.digest('SHA-256', data);
+          const bytes = Array.from(new Uint8Array(digest));
+          return bytes.map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {
+        console.warn('Usando fallback SHA-256 em JS:', e);
+      }
+      const utf8Bytes = unescape(encodeURIComponent(normalized));
+      return sha256PureJS(utf8Bytes);
+    }
+
+    // =========================================================================
+    // 6. INICIALIZAÇÃO DO FIREBASE E SINCRONIZAÇÃO EM TEMPO REAL
+    // =========================================================================
+    function initFirebase() {
+      const hasConfig =
+        FIREBASE_CONFIG &&
+        typeof FIREBASE_CONFIG.apiKey === 'string' &&
+        FIREBASE_CONFIG.apiKey.trim().length > 0 &&
+        typeof FIREBASE_CONFIG.databaseURL === 'string' &&
+        FIREBASE_CONFIG.databaseURL.trim().length > 0;
+
+      if (!hasConfig || typeof firebase === 'undefined') {
+        isFirebaseActive = false;
+        document.getElementById('demo-mode-banner').classList.remove('hidden');
+        document.getElementById('app-demo-notice').classList.remove('hidden');
+        return;
+      }
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        db = firebase.database();
+        isFirebaseActive = true;
+      } catch (err) {
+        console.error('Erro ao inicializar Firebase:', err);
+        isFirebaseActive = false;
+        document.getElementById('demo-mode-banner').classList.remove('hidden');
+        document.getElementById('app-demo-notice').classList.remove('hidden');
+      }
+    }
+
+    function normalizeMedications(rawList) {
+      if (!rawList) return [];
+      const arr = Array.isArray(rawList) ? rawList : Object.values(rawList);
+      const fallbackAnchor = getCycleDateKey(new Date());
+
+      return arr
+        .filter((item) => item && typeof item === 'object')
+        .map((item, idx) => ({
+          id: String(item.id || `med-${idx}-${Date.now()}`),
+          name: String(item.name || 'Remédio'),
+          dose: String(item.dose || '1 dose'),
+          time: String(item.time || '08:00'),
+          frequency: item.frequency === 'alternate' ? 'alternate' : 'daily',
+          anchorDate: String(item.anchorDate || fallbackAnchor),
+          note: String(item.note || '').slice(0, 25),
+          checked: Boolean(item.checked),
+          checkedBy: item.checked && (item.checkedBy === 'pink' || item.checkedBy === 'green') ? item.checkedBy : null,
+          checkedAt: item.checked && item.checkedAt ? String(item.checkedAt) : null
+        }));
+    }
+
+    function setSyncStatus(mode, text) {
+      const badge = document.getElementById('sync-badge');
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      if (!badge || !dot || !label) return;
+
+      badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full';
+      dot.className = 'w-2 h-2 rounded-full';
+
+      if (mode === 'local') {
+        badge.classList.add('bg-amber-100', 'text-amber-800');
+        dot.classList.add('bg-amber-500');
+        label.textContent = text || 'Modo Local';
+      } else if (mode === 'syncing') {
+        badge.classList.add('bg-sky-100', 'text-sky-800');
+        dot.classList.add('bg-sky-500', 'animate-pulse');
+        label.textContent = text || 'Sincronizando...';
+      } else {
+        badge.classList.add('bg-emerald-100', 'text-emerald-800');
+        dot.classList.add('bg-emerald-500');
+        label.textContent = text || 'Sincronizado';
+      }
+    }
+
+    function loadLocalData(salaHash) {
+      try {
+        const raw = localStorage.getItem(STORAGE_LOCAL_DATA_PREFIX + salaHash);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            cycleKey: parsed.cycleKey || getCycleDateKey(new Date()),
+            medications: normalizeMedications(parsed.medications)
+          };
+        }
+      } catch (e) {
+        console.warn('Erro ao ler backup local:', e);
+      }
+      return null;
+    }
+
+    function saveLocalData(salaHash, cycleKey, medsList) {
+      try {
+        localStorage.setItem(
+          STORAGE_LOCAL_DATA_PREFIX + salaHash,
+          JSON.stringify({
+            cycleKey,
+            medications: medsList,
+            updatedAt: new Date().toISOString()
+          })
+        );
+      } catch (e) {
+        console.warn('Erro ao salvar backup local:', e);
+      }
+    }
+
+    async function persistState(customCycleKey = null) {
+      if (!currentSalaHash) return;
+      const activeCycle = customCycleKey || getCycleDateKey(new Date());
+      currentCycleKey = activeCycle;
+
+      const payload = {
+        cycleKey: activeCycle,
+        updatedAt: new Date().toISOString(),
+        medications: medications
+      };
+
+      saveLocalData(currentSalaHash, activeCycle, medications);
+
+      if (!isFirebaseActive || !db || !currentDbRef) {
+        setSyncStatus('local', 'Salvo localmente');
+        return;
+      }
+
+      try {
+        setSyncStatus('syncing', 'Salvando...');
+        await currentDbRef.set(payload);
+        setSyncStatus('synced', `Sincronizado (${formatShortTime()})`);
+      } catch (err) {
+        console.error('Erro ao salvar no Firebase:', err);
+        setSyncStatus('local', 'Erro de conexão');
+        showToast('Não foi possível sincronizar com o Firebase.');
+      }
+    }
+
+    async function checkAndApplyDailyReset(remoteCycleKey = null) {
+      if (!currentSalaHash) return false;
+      const expectedCycle = getCycleDateKey(new Date());
+      const referenceCycle = remoteCycleKey || currentCycleKey || expectedCycle;
+
+      if (referenceCycle !== expectedCycle) {
+        currentCycleKey = expectedCycle;
+        const hadChecked = medications.some((m) => m.checked);
+
+        medications = medications.map((m) => ({
+          ...m,
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        }));
+
+        renderMedications();
+        await persistState(expectedCycle);
+
+        if (hadChecked) {
+          showToast('Novo dia (02:00)! Marcações zeradas automaticamente.');
+        }
+        return true;
+      }
+
+      currentCycleKey = expectedCycle;
+      return false;
+    }
+
+    function connectToRoom(salaHash) {
+      currentSalaHash = salaHash;
+      localStorage.setItem(STORAGE_HASH_KEY, salaHash);
+
+      const expectedCycle = getCycleDateKey(new Date());
+
+      if (!isFirebaseActive || !db) {
+        const local = loadLocalData(salaHash);
+        if (local && local.medications.length > 0) {
+          medications = local.medications;
+          currentCycleKey = local.cycleKey;
+        } else {
+          medications = createDefaultMedications();
+          currentCycleKey = expectedCycle;
+          saveLocalData(salaHash, currentCycleKey, medications);
+        }
+        checkAndApplyDailyReset(currentCycleKey);
+        renderMedications();
+        setSyncStatus('local', 'Modo Local');
+        return;
+      }
+
+      if (currentDbRef) {
+        currentDbRef.off();
+      }
+
+      currentDbRef = db.ref(`miaucare_salas/${salaHash}`);
+      setSyncStatus('syncing', 'Conectando...');
+
+      currentDbRef.on(
+        'value',
+        async (snapshot) => {
+          if (snapshot.exists()) {
+            const val = snapshot.val() || {};
+            const normalized = normalizeMedications(val.medications);
+            medications = normalized.length > 0 ? normalized : createDefaultMedications();
+            const remoteCycle = val.cycleKey || expectedCycle;
+            currentCycleKey = remoteCycle;
+
+            saveLocalData(salaHash, remoteCycle, medications);
+
+            const wasReset = await checkAndApplyDailyReset(remoteCycle);
+            if (!wasReset) {
+              renderMedications();
+              setSyncStatus('synced', `Sincronizado (${formatShortTime()})`);
+            }
+          } else {
+            // Sala nova: inicializa com os 6 remédios padrão
+            medications = createDefaultMedications();
+            currentCycleKey = expectedCycle;
+            renderMedications();
+            await persistState(expectedCycle);
+          }
+        },
+        (error) => {
+          console.error('Erro ao ler dados do Firebase:', error);
+          const local = loadLocalData(salaHash);
+          if (local) {
+            medications = local.medications;
+            renderMedications();
+          }
+          setSyncStatus('local', 'Falha ao conectar');
+          showToast('Verifique as regras ou URL do Firebase.');
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. IDENTIFICAÇÃO VISUAL ("QUEM MARCA": VERDE BEBÊ OU ROSA CLARO)
+    // =========================================================================
+    function setActiveRole(role, notify = false) {
+      currentRole = role === 'pink' ? 'pink' : 'green';
+      localStorage.setItem(STORAGE_ROLE_KEY, currentRole);
+
+      const greenBtn = document.getElementById('select-green-btn');
+      const pinkBtn = document.getElementById('select-pink-btn');
+      const greenCheck = document.getElementById('green-active-check');
+      const pinkCheck = document.getElementById('pink-active-check');
+      const badge = document.getElementById('active-role-badge');
+
+      const isGreen = currentRole === 'green';
+
+      greenBtn.classList.toggle('role-btn-active', isGreen);
+      greenBtn.classList.toggle('role-btn-inactive', !isGreen);
+      greenBtn.setAttribute('aria-pressed', String(isGreen));
+
+      pinkBtn.classList.toggle('role-btn-active', !isGreen);
+      pinkBtn.classList.toggle('role-btn-inactive', isGreen);
+      pinkBtn.setAttribute('aria-pressed', String(!isGreen));
+
+      greenCheck.style.opacity = isGreen ? '1' : '0';
+      pinkCheck.style.opacity = isGreen ? '0' : '1';
+
+      if (isGreen) {
+        badge.textContent = 'Verde Bebê';
+        badge.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-[#D1FAE5] text-emerald-900 border border-[#34D399]';
+      } else {
+        badge.textContent = 'Rosa Claro';
+        badge.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-[#FCE7F3] text-pink-900 border border-[#F472B6]';
+      }
+
+      if (notify) {
+        showToast(`Identificação alterada para ${isGreen ? 'Verde Bebê' : 'Rosa Claro'}`);
+      }
+    }
+
+    // =========================================================================
+    // 8. RENDERIZAÇÃO DOS CARTÕES E PROGRESSO
+    // =========================================================================
     function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;')
@@ -1560,242 +1071,659 @@
         .replace(/>/g, '&gt;');
     }
 
-    // =========================================================================
-    // EVENTOS DO DOM E CICLO DE VIDA
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', async () => {
-      inicializarFirebase();
-      atualizarRelogioUI();
+    function updateProgressBar() {
+      const total = medications.length;
+      const done = medications.filter((m) => m.checked).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
-      // Relógio em tempo real (1s) e verificação automática das 02:00 AM
-      setInterval(async () => {
-        atualizarRelogioUI();
-        await verificarResetAutomatico2AM();
-      }, 1000);
+      document.getElementById('progress-label').textContent = `${done} de ${total} concluídos`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
 
-      // Se já houver sessão salva no aparelho, entra direto
-      if (currentSalaHash && currentSalaHash.length === 64) {
-        await entrarNoApp(currentSalaHash);
+    function renderMedications() {
+      const container = document.getElementById('meds-container');
+      const emptyState = document.getElementById('empty-state');
+
+      updateProgressBar();
+
+      if (medications.length === 0) {
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
       }
 
-      // Eventos da Tela de Login por Senha Compartilhada
-      const loginForm = document.getElementById('login-form');
-      const passInput = document.getElementById('shared-password-input');
-      const loginErrorMsg = document.getElementById('login-error-msg');
-      const toggleVisBtn = document.getElementById('toggle-password-visibility');
-      const eyeOpen = document.getElementById('eye-icon-open');
-      const eyeClosed = document.getElementById('eye-icon-closed');
+      container.classList.remove('hidden');
+      emptyState.classList.add('hidden');
 
-      toggleVisBtn.addEventListener('click', () => {
-        const isPassword = passInput.type === 'password';
-        passInput.type = isPassword ? 'text' : 'password';
-        eyeOpen.classList.toggle('hidden', isPassword);
-        eyeClosed.classList.toggle('hidden', !isPassword);
+      // Mantém foco se o usuário estiver digitando na observação ou nome/dose
+      const activeEl = document.activeElement;
+      const activeId = activeEl ? activeEl.dataset.medId : null;
+      const activeField = activeEl ? activeEl.dataset.field : null;
+      const selectionStart = activeEl && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+
+      container.innerHTML = '';
+
+      medications.forEach((med) => {
+        const isChecked = Boolean(med.checked);
+        const isAlternate = med.frequency === 'alternate';
+        const dueToday = isAlternate ? isAlternateDueToday(med.anchorDate) : true;
+
+        // Badge de Frequência
+        let freqHtml = '';
+        if (!isAlternate) {
+          freqHtml = `
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">
+              Diário
+            </span>
+          `;
+        } else {
+          freqHtml = `
+            <div class="inline-flex items-center gap-1.5 flex-wrap">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                dueToday
+                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                  : 'bg-amber-100 text-amber-800 border border-amber-200'
+              }">
+                ${dueToday ? 'Dia sim, dia não • Hoje' : 'Dia sim, dia não • Folga hoje'}
+              </span>
+              <button
+                type="button"
+                data-action="flip-alternate"
+                data-med-id="${escapeHtml(med.id)}"
+                title="Inverter qual dia é o dia sim"
+                class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:border-slate-300 transition-colors cursor-pointer"
+              >
+                Alternar dia
+              </button>
+            </div>
+          `;
+        }
+
+        // Identificação bloqueada de quem marcou
+        let markerStatusHtml = '';
+        if (isChecked && med.checkedBy) {
+          const isPink = med.checkedBy === 'pink';
+          markerStatusHtml = `
+            <div
+              aria-readonly="true"
+              title="Bloqueado enquanto marcado. Retire o check para alterar."
+              class="pointer-events-none select-none inline-flex items-center gap-2 px-2.5 py-1 rounded-xl border ${
+                isPink
+                  ? 'bg-[#FCE7F3] border-[#F472B6] text-pink-900'
+                  : 'bg-[#D1FAE5] border-[#34D399] text-emerald-900'
+              }"
+            >
+              <span class="w-3.5 h-3.5 rounded-sm border ${
+                isPink ? 'bg-[#FCE7F3] border-[#F472B6]' : 'bg-[#D1FAE5] border-[#34D399]'
+              }"></span>
+              <span class="text-[11px] font-bold">
+                ${isPink ? 'Rosa Claro' : 'Verde Bebê'}${med.checkedAt ? ` • ${escapeHtml(med.checkedAt)}` : ''}
+              </span>
+            </div>
+          `;
+        } else {
+          markerStatusHtml = `
+            <span class="text-[11px] font-medium text-slate-400">
+              ${isAlternate && !dueToday ? 'Pausa programada hoje' : 'Aguardando dose'}
+            </span>
+          `;
+        }
+
+        const card = document.createElement('article');
+        card.className = `rounded-3xl p-4 border transition-all ${
+          isChecked
+            ? 'bg-emerald-50/45 border-emerald-200 shadow-2xs'
+            : isAlternate && !dueToday
+            ? 'bg-white/75 border-slate-200/80'
+            : 'bg-white border-slate-200/90 shadow-xs'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <!-- Dados Editáveis do Remédio -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  value="${escapeHtml(med.name)}"
+                  data-field="name"
+                  data-med-id="${escapeHtml(med.id)}"
+                  aria-label="Nome do remédio"
+                  class="w-full bg-transparent text-base font-extrabold ${
+                    isChecked ? 'line-through text-slate-400' : 'text-slate-800'
+                  } focus:bg-amber-50/70 focus:no-underline rounded-lg px-1.5 py-0.5 -ml-1.5 outline-none transition-colors truncate"
+                />
+              </div>
+
+              <!-- Dosagem e Horário Editáveis -->
+              <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                <input
+                  type="text"
+                  value="${escapeHtml(med.dose)}"
+                  data-field="dose"
+                  data-med-id="${escapeHtml(med.id)}"
+                  aria-label="Dosagem"
+                  class="w-32 bg-slate-50 hover:bg-amber-50/60 focus:bg-amber-50 border border-slate-200/80 rounded-xl px-2.5 py-1 text-xs font-semibold text-slate-700 outline-none"
+                />
+
+                <input
+                  type="time"
+                  value="${escapeHtml(med.time)}"
+                  data-field="time"
+                  data-med-id="${escapeHtml(med.id)}"
+                  aria-label="Horário"
+                  class="bg-amber-50/80 border border-amber-200/80 rounded-xl px-2.5 py-1 text-xs font-bold text-amber-900 outline-none cursor-pointer"
+                />
+              </div>
+
+              <!-- Badge de Frequência -->
+              <div class="mt-2.5">
+                ${freqHtml}
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Botão Excluir + Botão Check Quadrado Grande -->
+            <div class="flex flex-col items-end justify-between gap-3 shrink-0">
+              <button
+                type="button"
+                data-action="delete-med"
+                data-med-id="${escapeHtml(med.id)}"
+                title="Excluir remédio"
+                aria-label="Excluir ${escapeHtml(med.name)}"
+                class="p-1.5 rounded-xl text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18"/>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked="${isChecked}"
+                aria-label="Marcar ${escapeHtml(med.name)}"
+                data-action="toggle-check"
+                data-med-id="${escapeHtml(med.id)}"
+                class="w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
+                  isChecked
+                    ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
+                    : 'bg-cream border-slate-300 hover:border-emerald-400 text-transparent'
+                }"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rodapé do Cartão: Status de Quem Marcou + Observação (máx. 25 caracteres) -->
+          <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              ${markerStatusHtml}
+            </div>
+
+            <div class="relative">
+              <input
+                type="text"
+                maxlength="25"
+                value="${escapeHtml(med.note || '')}"
+                data-field="note"
+                data-med-id="${escapeHtml(med.id)}"
+                placeholder="Obs. (até 25 caracteres)"
+                aria-label="Observação de ${escapeHtml(med.name)}"
+                class="w-full rounded-xl border border-slate-200/80 bg-slate-50/80 focus:bg-white focus:border-amber-400 px-3 py-1.5 pr-11 text-xs font-medium text-slate-700 placeholder:text-slate-400 outline-none transition-colors"
+              />
+              <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-400">
+                ${(med.note || '').length}/25
+              </span>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
       });
 
-      loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const senhaDigitada = passInput.value.trim();
+      // Restaura foco se o usuário estava digitando
+      if (activeId && activeField) {
+        const restored = container.querySelector(`[data-med-id="${activeId}"][data-field="${activeField}"]`);
+        if (restored) {
+          restored.focus();
+          if (selectionStart !== null && typeof restored.setSelectionRange === 'function') {
+            restored.setSelectionRange(selectionStart, selectionStart);
+          }
+        }
+      }
+    }
 
-        if (senhaDigitada.length < 6) {
-          loginErrorMsg.classList.remove('hidden');
+    // =========================================================================
+    // 9. MODAIS DE CONFIRMAÇÃO (CHECK E DUPLA CONFIRMAÇÃO)
+    // =========================================================================
+    function openCheckModal(medId) {
+      const med = medications.find((m) => m.id === medId);
+      if (!med) return;
+
+      const willCheck = !med.checked;
+      pendingCheckAction = { medId, willCheck };
+
+      const modal = document.getElementById('check-modal');
+      const iconBox = document.getElementById('check-modal-icon');
+      const titleEl = document.getElementById('check-modal-title');
+      const descEl = document.getElementById('check-modal-desc');
+      const pillEl = document.getElementById('check-modal-pill');
+      const swatchEl = document.getElementById('check-modal-swatch');
+      const pillTextEl = document.getElementById('check-modal-pill-text');
+      const confirmBtn = document.getElementById('check-modal-confirm');
+
+      if (willCheck) {
+        const isPink = currentRole === 'pink';
+        iconBox.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center';
+        titleEl.textContent = `Confirmar dose de ${med.name}?`;
+        descEl.textContent = `${med.dose} (${med.time}) será marcado como administrado.`;
+
+        pillEl.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border ${
+          isPink ? 'bg-[#FCE7F3] border-[#F472B6] text-pink-900' : 'bg-[#D1FAE5] border-[#34D399] text-emerald-900'
+        }`;
+        swatchEl.className = `w-4 h-4 rounded-md border ${
+          isPink ? 'bg-[#FCE7F3] border-[#F472B6]' : 'bg-[#D1FAE5] border-[#34D399]'
+        }`;
+        pillTextEl.textContent = `Identificação: ${isPink ? 'Rosa Claro' : 'Verde Bebê'}`;
+
+        confirmBtn.textContent = 'Confirmar dose';
+        confirmBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+      } else {
+        const prevPink = med.checkedBy === 'pink';
+        iconBox.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center';
+        titleEl.textContent = `Retirar check de ${med.name}?`;
+        descEl.textContent = 'O remédio voltará a ficar pendente e a identificação será limpa.';
+
+        pillEl.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border ${
+          prevPink ? 'bg-[#FCE7F3] border-[#F472B6] text-pink-900' : 'bg-[#D1FAE5] border-[#34D399] text-emerald-900'
+        }`;
+        swatchEl.className = `w-4 h-4 rounded-md border ${
+          prevPink ? 'bg-[#FCE7F3] border-[#F472B6]' : 'bg-[#D1FAE5] border-[#34D399]'
+        }`;
+        pillTextEl.textContent = `Marcado por: ${prevPink ? 'Rosa Claro' : 'Verde Bebê'}`;
+
+        confirmBtn.textContent = 'Retirar check';
+        confirmBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCheckModal() {
+      pendingCheckAction = null;
+      document.getElementById('check-modal').classList.add('hidden');
+    }
+
+    async function executeCheckToggle() {
+      if (!pendingCheckAction) return;
+      const { medId, willCheck } = pendingCheckAction;
+      closeCheckModal();
+
+      const med = medications.find((m) => m.id === medId);
+      if (!med) return;
+
+      med.checked = willCheck;
+      if (willCheck) {
+        med.checkedBy = currentRole;
+        med.checkedAt = formatShortTime();
+      } else {
+        med.checkedBy = null;
+        med.checkedAt = null;
+      }
+
+      renderMedications();
+      await persistState();
+      showToast(willCheck ? `${med.name} marcado!` : `Check de ${med.name} retirado.`);
+    }
+
+    function openDoubleConfirmModal(type, medId = null, medName = '') {
+      pendingDoubleAction = { type, step: 1, medId, medName };
+      updateDoubleConfirmUI();
+      document.getElementById('double-confirm-modal').classList.remove('hidden');
+    }
+
+    function closeDoubleConfirmModal() {
+      pendingDoubleAction = null;
+      document.getElementById('double-confirm-modal').classList.add('hidden');
+    }
+
+    function updateDoubleConfirmUI() {
+      if (!pendingDoubleAction) return;
+      const badge = document.getElementById('double-step-badge');
+      const title = document.getElementById('double-modal-title');
+      const desc = document.getElementById('double-modal-desc');
+      const cancelBtn = document.getElementById('double-modal-cancel');
+      const nextBtn = document.getElementById('double-modal-next');
+
+      const isStep1 = pendingDoubleAction.step === 1;
+      const isDelete = pendingDoubleAction.type === 'delete';
+
+      badge.textContent = isStep1 ? 'Confirmação 1 de 2' : 'Confirmação 2 de 2';
+
+      if (isStep1) {
+        badge.className = 'inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-3';
+        cancelBtn.textContent = 'Cancelar';
+        nextBtn.textContent = 'Sim, continuar';
+        nextBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+
+        if (isDelete) {
+          title.textContent = `Excluir "${pendingDoubleAction.medName}"?`;
+          desc.textContent = 'Este medicamento será removido da lista compartilhada.';
+        } else {
+          title.textContent = 'Zerar todas as marcações de hoje?';
+          desc.textContent = 'Todos os remédios marcados voltarão a ficar pendentes.';
+        }
+      } else {
+        badge.className = 'inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold mb-3';
+        cancelBtn.textContent = 'Voltar';
+        nextBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+
+        if (isDelete) {
+          title.textContent = 'Confirmar exclusão definitiva?';
+          desc.textContent = 'Essa ação não pode ser desfeita.';
+          nextBtn.textContent = 'Excluir agora';
+        } else {
+          title.textContent = 'Confirmar zeragem do dia?';
+          desc.textContent = 'Os dois aparelhos verão todas as doses desmarcadas.';
+          nextBtn.textContent = 'Zerar agora';
+        }
+      }
+    }
+
+    async function executeDoubleConfirmedAction() {
+      if (!pendingDoubleAction) return;
+      const { type, medId, medName } = pendingDoubleAction;
+      closeDoubleConfirmModal();
+
+      if (type === 'delete' && medId) {
+        medications = medications.filter((m) => m.id !== medId);
+        renderMedications();
+        await persistState();
+        showToast(`"${medName}" excluído.`);
+      } else if (type === 'reset') {
+        medications = medications.map((m) => ({
+          ...m,
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        }));
+        renderMedications();
+        await persistState();
+        showToast('Todas as marcações foram zeradas!');
+      }
+    }
+
+    // =========================================================================
+    // 10. TOAST E NAVEGAÇÃO DE TELAS
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function enterApp(salaHash) {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      setActiveRole(currentRole, false);
+      connectToRoom(salaHash);
+    }
+
+    function logoutRoom() {
+      if (currentDbRef) {
+        currentDbRef.off();
+        currentDbRef = null;
+      }
+      currentSalaHash = '';
+      localStorage.removeItem(STORAGE_HASH_KEY);
+      document.getElementById('shared-password-input').value = '';
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 11. EVENTOS DA INTERFACE
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initFirebase();
+      updateClockAndDate();
+
+      // Atualiza relógio a cada segundo e verifica virada das 02:00 AM
+      setInterval(async () => {
+        updateClockAndDate();
+        if (currentSalaHash) {
+          await checkAndApplyDailyReset();
+        }
+      }, 1000);
+
+      // Se já houver sessão salva no localStorage, entra direto
+      if (currentSalaHash && currentSalaHash.length === 64) {
+        enterApp(currentSalaHash);
+      }
+
+      // Mostrar / Ocultar Senha (Olhinho)
+      const passInput = document.getElementById('shared-password-input');
+      const togglePassBtn = document.getElementById('toggle-password-btn');
+      const eyeOpen = document.getElementById('eye-open-icon');
+      const eyeClosed = document.getElementById('eye-closed-icon');
+
+      togglePassBtn.addEventListener('click', () => {
+        const isHidden = passInput.type === 'password';
+        passInput.type = isHidden ? 'text' : 'password';
+        eyeOpen.classList.toggle('hidden', isHidden);
+        eyeClosed.classList.toggle('hidden', !isHidden);
+      });
+
+      // Enviar Senha Compartilhada
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const password = passInput.value.trim();
+        const errorText = document.getElementById('login-error-text');
+
+        if (password.length < 6) {
+          errorText.classList.remove('hidden');
           passInput.focus();
           return;
         }
 
-        loginErrorMsg.classList.add('hidden');
-        const salaHash = await gerarHashSenha(senhaDigitada);
-        await entrarNoApp(salaHash);
+        errorText.classList.add('hidden');
+        const salaHash = await hashPasswordSHA256(password);
+        enterApp(salaHash);
       });
 
-      // Eventos do App Principal
-      const listaEl = document.getElementById('meds-list');
-      const addBtn = document.getElementById('add-med-btn');
-      const resetBtn = document.getElementById('reset-day-btn');
-      const logoutBtn = document.getElementById('logout-btn');
-      const syncBtn = document.getElementById('sync-status-btn');
-      const btnSelectGreen = document.getElementById('btn-select-babygreen');
-      const btnSelectPink = document.getElementById('btn-select-babypink');
-
-      const checkConfirmModal = document.getElementById('check-confirm-modal');
-      const checkModalCancelBtn = document.getElementById('check-modal-cancel-btn');
-      const checkModalConfirmBtn = document.getElementById('check-modal-confirm-btn');
-
-      const confirmModal = document.getElementById('confirm-modal');
-      const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
-      const confirmNextBtn = document.getElementById('confirm-next-btn');
-
-      // Seleção independente das cores Verde Bebê e Rosa Claro
-      btnSelectGreen.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        selecionarCorMarcador('babygreen', true);
+      // Botões de Seleção "Quem marca"
+      document.getElementById('select-green-btn').addEventListener('click', () => {
+        setActiveRole('green', true);
       });
 
-      btnSelectPink.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        selecionarCorMarcador('babypink', true);
+      document.getElementById('select-pink-btn').addEventListener('click', () => {
+        setActiveRole('pink', true);
       });
 
-      // Botão Sair / Trocar Senha
-      logoutBtn.addEventListener('click', () => {
-        sairDaSala();
+      // Botões Zerar Dia e Sair / Trocar Senha
+      document.getElementById('reset-day-btn').addEventListener('click', () => {
+        if (medications.length === 0) return;
+        openDoubleConfirmModal('reset');
       });
 
-      // Modal de Confirmação de Check / Desmarcar Check
-      checkModalCancelBtn.addEventListener('click', () => fecharModalConfirmacaoCheck());
-      checkModalConfirmBtn.addEventListener('click', async () => await confirmarToggleCheck());
-      checkConfirmModal.addEventListener('click', (e) => {
-        if (e.target === checkConfirmModal) fecharModalConfirmacaoCheck();
+      document.getElementById('logout-btn').addEventListener('click', logoutRoom);
+      document.getElementById('footer-logout-btn').addEventListener('click', logoutRoom);
+
+      // Modal Check
+      document.getElementById('check-modal-cancel').addEventListener('click', closeCheckModal);
+      document.getElementById('check-modal-confirm').addEventListener('click', executeCheckToggle);
+      document.getElementById('check-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'check-modal') closeCheckModal();
       });
 
-      // Modal de Dupla Confirmação (Excluir / Zerar)
-      confirmCancelBtn.addEventListener('click', () => {
-        if (pendingConfirmAction && pendingConfirmAction.step === 2) {
-          pendingConfirmAction.step = 1;
-          atualizarModalDuplaConfirmacaoUI();
+      // Modal Dupla Confirmação
+      document.getElementById('double-modal-cancel').addEventListener('click', () => {
+        if (pendingDoubleAction && pendingDoubleAction.step === 2) {
+          pendingDoubleAction.step = 1;
+          updateDoubleConfirmUI();
         } else {
-          fecharModalDuplaConfirmacao();
+          closeDoubleConfirmModal();
         }
       });
 
-      confirmNextBtn.addEventListener('click', async () => {
-        if (!pendingConfirmAction) return;
-        if (pendingConfirmAction.step === 1) {
-          pendingConfirmAction.step = 2;
-          atualizarModalDuplaConfirmacaoUI();
+      document.getElementById('double-modal-next').addEventListener('click', async () => {
+        if (!pendingDoubleAction) return;
+        if (pendingDoubleAction.step === 1) {
+          pendingDoubleAction.step = 2;
+          updateDoubleConfirmUI();
         } else {
-          await executarAcaoConfirmada();
+          await executeDoubleConfirmedAction();
         }
       });
 
-      confirmModal.addEventListener('click', (e) => {
-        if (e.target === confirmModal) fecharModalDuplaConfirmacao();
+      document.getElementById('double-confirm-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'double-confirm-modal') closeDoubleConfirmModal();
       });
 
-      // Atualização manual e automática ao abrir ou voltar ao foco no smartphone
-      syncBtn.addEventListener('click', async () => {
-        await atualizarAoAbrirOuFocarApp();
-        mostrarToast('Lista atualizada!');
+      // Modal Novo Remédio
+      const newMedModal = document.getElementById('new-med-modal');
+      const newMedForm = document.getElementById('new-med-form');
+      const newMedNote = document.getElementById('new-med-note');
+      const newMedNoteCount = document.getElementById('new-med-note-count');
+
+      document.getElementById('open-new-med-btn').addEventListener('click', () => {
+        newMedForm.reset();
+        document.getElementById('new-med-time').value = '08:00';
+        newMedNoteCount.textContent = '0/25';
+        newMedModal.classList.remove('hidden');
+        setTimeout(() => document.getElementById('new-med-name').focus(), 80);
       });
 
-      document.addEventListener('visibilitychange', async () => {
-        if (document.visibilityState === 'visible') {
-          await atualizarAoAbrirOuFocarApp();
-        }
+      const closeNewMed = () => newMedModal.classList.add('hidden');
+      document.getElementById('close-new-med-btn').addEventListener('click', closeNewMed);
+      document.getElementById('cancel-new-med-btn').addEventListener('click', closeNewMed);
+      newMedModal.addEventListener('click', (e) => {
+        if (e.target === newMedModal) closeNewMed();
       });
 
-      window.addEventListener('focus', async () => {
-        await atualizarAoAbrirOuFocarApp();
+      newMedNote.addEventListener('input', () => {
+        newMedNoteCount.textContent = `${newMedNote.value.length}/25`;
       });
 
-      // Delegação de eventos nos cartões de remédios
-      listaEl.addEventListener('click', async (e) => {
-        const target = e.target.closest('[data-action]');
-        if (!target) return;
+      newMedForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('new-med-name').value.trim();
+        const dose = document.getElementById('new-med-dose').value.trim();
+        const time = document.getElementById('new-med-time').value || '08:00';
+        const frequency = document.getElementById('new-med-frequency').value === 'alternate' ? 'alternate' : 'daily';
+        const note = newMedNote.value.slice(0, 25);
 
-        const action = target.dataset.action;
-        const id = target.dataset.id;
+        if (!name || !dose) return;
 
-        if (action === 'toggle-check') {
-          abrirModalConfirmacaoCheck(id);
-        }
+        medications.push({
+          id: `med-${Date.now()}`,
+          name,
+          dose,
+          time,
+          frequency,
+          anchorDate: getCycleDateKey(new Date()),
+          note,
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        });
 
-        if (action === 'toggle-time') {
-          e.stopPropagation();
-          openDropdownId = (openDropdownId === id) ? null : id;
-          renderizarLista();
-        }
-
-        if (action === 'select-time') {
-          e.stopPropagation();
-          const novoHorario = target.dataset.time;
-          const med = medicamentos.find((m) => m.id === id);
-          if (med) {
-            med.horario = novoHorario;
-            openDropdownId = null;
-            medicamentos.sort((a, b) => a.horario.localeCompare(b.horario));
-            renderizarLista();
-            await salvarDados();
-            mostrarToast(`Horário atualizado para ${novoHorario}`);
-          }
-        }
-
-        if (action === 'delete-med') {
-          const med = medicamentos.find((m) => m.id === id);
-          if (med) abrirModalDuplaConfirmacao('delete', med.id, med.nome);
-        }
+        medications.sort((a, b) => a.time.localeCompare(b.time));
+        closeNewMed();
+        renderMedications();
+        await persistState();
+        showToast(`"${name}" adicionado!`);
       });
 
-      listaEl.addEventListener('change', async (e) => {
-        const target = e.target.closest('[data-action]');
-        if (!target) return;
+      // Delegação de Eventos na Lista de Remédios
+      const medsContainer = document.getElementById('meds-container');
 
-        const action = target.dataset.action;
-        const id = target.dataset.id;
-        const med = medicamentos.find((m) => m.id === id);
+      medsContainer.addEventListener('click', async (e) => {
+        const actionBtn = e.target.closest('[data-action]');
+        if (!actionBtn) return;
+
+        const action = actionBtn.dataset.action;
+        const medId = actionBtn.dataset.medId;
+        const med = medications.find((m) => m.id === medId);
         if (!med) return;
 
-        if (action === 'edit-name') {
-          med.nome = target.value.trim() || 'Remédio sem nome';
-          renderizarLista();
-          await salvarDados();
-          mostrarToast('Nome atualizado');
-        }
-
-        if (action === 'edit-dosage') {
-          med.dosagem = target.value.trim() || '1 dose';
-          renderizarLista();
-          await salvarDados();
-          mostrarToast('Dosagem atualizada');
-        }
-      });
-
-      listaEl.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && (e.target.dataset.action === 'edit-name' || e.target.dataset.action === 'edit-dosage')) {
-          e.target.blur();
+        if (action === 'toggle-check') {
+          openCheckModal(medId);
+        } else if (action === 'delete-med') {
+          openDoubleConfirmModal('delete', med.id, med.name);
+        } else if (action === 'flip-alternate') {
+          const todayKey = getCycleDateKey(new Date());
+          const currentlyDue = isAlternateDueToday(med.anchorDate);
+          med.anchorDate = currentlyDue ? getPreviousDateKey(todayKey) : todayKey;
+          renderMedications();
+          await persistState();
+          showToast(currentlyDue ? 'Alterado para Folga hoje' : 'Alterado para Dia de dose hoje');
         }
       });
 
-      document.addEventListener('click', (e) => {
-        if (openDropdownId && !e.target.closest('.time-dropdown') && !e.target.closest('[data-action="toggle-time"]')) {
-          openDropdownId = null;
-          renderizarLista();
+      // Digitação em tempo real no campo de Observação (com debounce para não travar no celular)
+      medsContainer.addEventListener('input', (e) => {
+        const target = e.target;
+        if (target.dataset.field !== 'note') return;
+
+        const medId = target.dataset.medId;
+        const med = medications.find((m) => m.id === medId);
+        if (!med) return;
+
+        const cleanNote = String(target.value || '').slice(0, 25);
+        med.note = cleanNote;
+
+        const counterSpan = target.parentElement.querySelector('span');
+        if (counterSpan) {
+          counterSpan.textContent = `${cleanNote.length}/25`;
         }
+
+        clearTimeout(noteDebounceTimers[medId]);
+        noteDebounceTimers[medId] = setTimeout(async () => {
+          await persistState();
+        }, 500);
       });
 
-      addBtn.addEventListener('click', async () => {
-        const novoId = 'med-' + Date.now();
-        const novoRemedio = {
-          id: novoId,
-          nome: 'Novo Remédio',
-          dosagem: '1 comprimido',
-          horario: '09:00',
-          concluido: false,
-          checkedBy: null,
-          checkedAt: null,
-          themeIndex: medicamentos.length % CARD_THEMES.length
-        };
+      // Edição de Nome, Dosagem e Horário
+      medsContainer.addEventListener('change', async (e) => {
+        const target = e.target;
+        const field = target.dataset.field;
+        const medId = target.dataset.medId;
+        if (!field || !medId) return;
 
-        medicamentos.unshift(novoRemedio);
-        openDropdownId = null;
-        renderizarLista(novoId);
-        await salvarDados();
+        const med = medications.find((m) => m.id === medId);
+        if (!med) return;
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(() => {
-          const inputNome = listaEl.querySelector(`[data-action="edit-name"][data-id="${novoId}"]`);
-          if (inputNome) {
-            inputNome.focus();
-            inputNome.select();
-          }
-        }, 120);
-      });
-
-      resetBtn.addEventListener('click', () => {
-        if (medicamentos.length === 0) return;
-        abrirModalDuplaConfirmacao('reset');
+        if (field === 'name') {
+          med.name = target.value.trim() || 'Remédio';
+          renderMedications();
+          await persistState();
+          showToast('Nome atualizado');
+        } else if (field === 'dose') {
+          med.dose = target.value.trim() || '1 dose';
+          renderMedications();
+          await persistState();
+          showToast('Dosagem atualizada');
+        } else if (field === 'time') {
+          med.time = target.value || '08:00';
+          medications.sort((a, b) => a.time.localeCompare(b.time));
+          renderMedications();
+          await persistState();
+          showToast('Horário atualizado');
+        }
       });
     });
   </script>
