@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+ 
+  <!-- Ícone do gatinho (SVG embutido) -->
+<link id="faviconSvg" rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="%23FCE7F3"/><path d="M28 46 L20 18 L48 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><path d="M100 46 L108 18 L80 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><ellipse cx="64" cy="70" rx="38" ry="32" fill="%23FFEDD5" stroke="%2344403C" stroke-width="4"/><circle cx="50" cy="66" r="5" fill="%23292524"/><circle cx="78" cy="66" r="5" fill="%23292524"/><circle cx="48.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><circle cx="76.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><polygon points="64,72 59,77 69,77" fill="%23FB7185"/><path d="M56 81 Q64 87 72 81" fill="none" stroke="%2344403C" stroke-width="3.5" stroke-linecap="round"/><line x1="28" y1="71" x2="44" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="80" x2="44" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="71" x2="84" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="80" x2="84" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/></svg>' />
+<link id="appleTouchIcon" rel="apple-touch-icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="%23FCE7F3"/><path d="M28 46 L20 18 L48 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><path d="M100 46 L108 18 L80 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><ellipse cx="64" cy="70" rx="38" ry="32" fill="%23FFEDD5" stroke="%2344403C" stroke-width="4"/><circle cx="50" cy="66" r="5" fill="%23292524"/><circle cx="78" cy="66" r="5" fill="%23292524"/><circle cx="48.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><circle cx="76.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><polygon points="64,72 59,77 69,77" fill="%23FB7185"/><path d="M56 81 Q64 87 72 81" fill="none" stroke="%2344403C" stroke-width="3.5" stroke-linecap="round"/><line x1="28" y1="71" x2="44" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="80" x2="44" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="71" x2="84" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="80" x2="84" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/></svg>' />
+<meta name="theme-color" content="#FCE7F3" />
+<link id="pwaManifest" rel="manifest" />
+
   <title>MiauCare — Remédios do Gatinho</title>
 
   <!-- Tailwind CSS -->
@@ -48,8 +55,14 @@
       background-color: #F3EFEA;
       color: #1E293B;
       -webkit-tap-highlight-color: transparent;
+    
+    <button id="installAppBtn" type="button" onclick="triggerInstallApp()" style="display:none; align-items:center; gap:8px; margin:10px auto; padding:8px 14px; border-radius:999px; border:1px solid #F9A8D4; background:#FCE7F3; color:#44403C; font-size:13px; font-weight:600; cursor:pointer;">
+  <span>🐱</span>
+  <span>Instalar MiauCare no celular</span>
+</button>
+  
     }
-
+    
     @keyframes modalPop {
       from {
         opacity: 0;
@@ -1726,6 +1739,62 @@
         }
       });
     });
+
+    let deferredInstallPrompt = null;
+
+(function setupPwaManifest() {
+  const catIconDataUrl =
+    'data:image/svg+xml,' +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#FCE7F3"/><path d="M42 69 L30 27 L72 51 Z" fill="#FDBA74" stroke="#44403C" stroke-width="6" stroke-linejoin="round"/><path d="M150 69 L162 27 L120 51 Z" fill="#FDBA74" stroke="#44403C" stroke-width="6" stroke-linejoin="round"/><ellipse cx="96" cy="105" rx="57" ry="48" fill="#FFEDD5" stroke="#44403C" stroke-width="6"/><circle cx="75" cy="99" r="7.5" fill="#292524"/><circle cx="117" cy="99" r="7.5" fill="#292524"/><circle cx="72.8" cy="96.8" r="2.7" fill="#FFFFFF"/><circle cx="114.8" cy="96.8" r="2.7" fill="#FFFFFF"/><polygon points="96,108 88.5,115.5 103.5,115.5" fill="#FB7185"/><path d="M84 121.5 Q96 130.5 108 121.5" fill="none" stroke="#44403C" stroke-width="5.2" stroke-linecap="round"/><line x1="42" y1="106.5" x2="66" y2="111" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/><line x1="42" y1="120" x2="66" y2="118.5" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/><line x1="150" y1="106.5" x2="126" y2="111" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/><line x1="150" y1="120" x2="126" y2="118.5" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/></svg>'
+    );
+
+  const manifestObj = {
+    name: "MiauCare",
+    short_name: "MiauCare",
+    start_url: "./",
+    display: "standalone",
+    background_color: "#FFFBEB",
+    theme_color: "#FCE7F3",
+    icons: [
+      {
+        src: catIconDataUrl,
+        sizes: "192x192",
+        type: "image/svg+xml",
+        purpose: "any maskable"
+      }
+    ]
+  };
+
+  const manifestLink = document.getElementById("pwaManifest");
+  if (manifestLink) {
+    const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    manifestLink.href = URL.createObjectURL(blob);
+  }
+})();
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "inline-flex";
+});
+
+async function triggerInstallApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "none";
+}
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "none";
+});
+
   </script>
 </body>
 </html>
