@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
- 
-  <!-- Ícone do gatinho (SVG embutido) -->
-<link id="faviconSvg" rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="%23FCE7F3"/><path d="M28 46 L20 18 L48 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><path d="M100 46 L108 18 L80 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><ellipse cx="64" cy="70" rx="38" ry="32" fill="%23FFEDD5" stroke="%2344403C" stroke-width="4"/><circle cx="50" cy="66" r="5" fill="%23292524"/><circle cx="78" cy="66" r="5" fill="%23292524"/><circle cx="48.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><circle cx="76.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><polygon points="64,72 59,77 69,77" fill="%23FB7185"/><path d="M56 81 Q64 87 72 81" fill="none" stroke="%2344403C" stroke-width="3.5" stroke-linecap="round"/><line x1="28" y1="71" x2="44" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="80" x2="44" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="71" x2="84" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="80" x2="84" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/></svg>' />
-<link id="appleTouchIcon" rel="apple-touch-icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="%23FCE7F3"/><path d="M28 46 L20 18 L48 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><path d="M100 46 L108 18 L80 34 Z" fill="%23FDBA74" stroke="%2344403C" stroke-width="4" stroke-linejoin="round"/><ellipse cx="64" cy="70" rx="38" ry="32" fill="%23FFEDD5" stroke="%2344403C" stroke-width="4"/><circle cx="50" cy="66" r="5" fill="%23292524"/><circle cx="78" cy="66" r="5" fill="%23292524"/><circle cx="48.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><circle cx="76.5" cy="64.5" r="1.8" fill="%23FFFFFF"/><polygon points="64,72 59,77 69,77" fill="%23FB7185"/><path d="M56 81 Q64 87 72 81" fill="none" stroke="%2344403C" stroke-width="3.5" stroke-linecap="round"/><line x1="28" y1="71" x2="44" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="28" y1="80" x2="44" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="71" x2="84" y2="74" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="80" x2="84" y2="79" stroke="%2344403C" stroke-width="3" stroke-linecap="round"/></svg>' />
-<meta name="theme-color" content="#FCE7F3" />
-<link id="pwaManifest" rel="manifest" />
-
   <title>MiauCare — Remédios do Gatinho</title>
+
+  <!-- Cor da barra do navegador e suporte PWA / iOS -->
+  <meta name="theme-color" content="#FFEDD5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MiauCare" />
+
+  <!-- Ícone fofinho de gatinho em SVG (Favicon + Apple Touch Icon + Manifest dinâmico) -->
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="32" fill="%23FFEDD5"/><path d="M26 48 L19 20 L46 35 Z" fill="%23FDBA74" stroke="%235C4033" stroke-width="4" stroke-linejoin="round"/><path d="M102 48 L109 20 L82 35 Z" fill="%23FDBA74" stroke="%235C4033" stroke-width="4" stroke-linejoin="round"/><ellipse cx="64" cy="72" rx="39" ry="32" fill="%23FFFBF5" stroke="%235C4033" stroke-width="4"/><circle cx="49" cy="68" r="4.8" fill="%235C4033"/><circle cx="79" cy="68" r="4.8" fill="%235C4033"/><circle cx="47.5" cy="66.5" r="1.6" fill="%23FFFFFF"/><circle cx="77.5" cy="66.5" r="1.6" fill="%23FFFFFF"/><ellipse cx="41" cy="76" rx="5.5" ry="3.5" fill="%23FDBA74" opacity="0.75"/><ellipse cx="87" cy="76" rx="5.5" ry="3.5" fill="%23FDBA74" opacity="0.75"/><polygon points="64,73 59.5,78 68.5,78" fill="%23FB7185"/><path d="M56.5 82.5 Q60.5 87 64 82.5 Q67.5 87 71.5 82.5" fill="none" stroke="%235C4033" stroke-width="3.2" stroke-linecap="round"/><line x1="25" y1="72" x2="40" y2="74" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/><line x1="25" y1="80" x2="40" y2="79" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/><line x1="103" y1="72" x2="88" y2="74" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/><line x1="103" y1="80" x2="88" y2="79" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/></svg>' />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="32" fill="%23FFEDD5"/><path d="M26 48 L19 20 L46 35 Z" fill="%23FDBA74" stroke="%235C4033" stroke-width="4" stroke-linejoin="round"/><path d="M102 48 L109 20 L82 35 Z" fill="%23FDBA74" stroke="%235C4033" stroke-width="4" stroke-linejoin="round"/><ellipse cx="64" cy="72" rx="39" ry="32" fill="%23FFFBF5" stroke="%235C4033" stroke-width="4"/><circle cx="49" cy="68" r="4.8" fill="%235C4033"/><circle cx="79" cy="68" r="4.8" fill="%235C4033"/><circle cx="47.5" cy="66.5" r="1.6" fill="%23FFFFFF"/><circle cx="77.5" cy="66.5" r="1.6" fill="%23FFFFFF"/><ellipse cx="41" cy="76" rx="5.5" ry="3.5" fill="%23FDBA74" opacity="0.75"/><ellipse cx="87" cy="76" rx="5.5" ry="3.5" fill="%23FDBA74" opacity="0.75"/><polygon points="64,73 59.5,78 68.5,78" fill="%23FB7185"/><path d="M56.5 82.5 Q60.5 87 64 82.5 Q67.5 87 71.5 82.5" fill="none" stroke="%235C4033" stroke-width="3.2" stroke-linecap="round"/><line x1="25" y1="72" x2="40" y2="74" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/><line x1="25" y1="80" x2="40" y2="79" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/><line x1="103" y1="72" x2="88" y2="74" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/><line x1="103" y1="80" x2="88" y2="79" stroke="%235C4033" stroke-width="3" stroke-linecap="round"/></svg>' />
+  <link id="pwa-manifest" rel="manifest" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -32,7 +36,22 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            cream: '#FAF8F5',
+            cream: '#FFFBF5',
+            apricot: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              200: '#FED7AA',
+              300: '#FDBA74',
+              400: '#FB923C',
+              500: '#EA7A3C',
+              600: '#C85E26'
+            },
+            cocoa: {
+              900: '#4A332A',
+              700: '#6E4F43',
+              500: '#9A7768',
+              400: '#B8988A'
+            },
             babygreen: {
               DEFAULT: '#D1FAE5',
               border: '#34D399',
@@ -52,17 +71,11 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #F3EFEA;
-      color: #1E293B;
+      background-color: #FFF3E6;
+      color: #4A332A;
       -webkit-tap-highlight-color: transparent;
-    
-    <button id="installAppBtn" type="button" onclick="triggerInstallApp()" style="display:none; align-items:center; gap:8px; margin:10px auto; padding:8px 14px; border-radius:999px; border:1px solid #F9A8D4; background:#FCE7F3; color:#44403C; font-size:13px; font-weight:600; cursor:pointer;">
-  <span>🐱</span>
-  <span>Instalar MiauCare no celular</span>
-</button>
-  
     }
-    
+
     @keyframes modalPop {
       from {
         opacity: 0;
@@ -80,7 +93,7 @@
 
     .role-btn-active {
       transform: scale(1.06);
-      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5.5px #1E293B;
+      box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5.5px #4A332A;
       opacity: 1;
     }
 
@@ -92,39 +105,65 @@
 </head>
 <body class="min-h-screen w-full flex flex-col items-center justify-start sm:py-6">
 
+  <!-- Botão flutuante/superior de instalação quando o navegador suportar beforeinstallprompt -->
+  <div id="install-banner-wrap" class="hidden w-full max-w-[440px] px-4 pt-3 sm:pt-0 mb-2">
+    <button
+      type="button"
+      id="install-app-btn"
+      class="w-full flex items-center justify-center gap-2.5 bg-apricot-200/90 hover:bg-apricot-300/80 border border-apricot-300 text-cocoa-900 font-bold text-xs py-2.5 px-4 rounded-2xl shadow-xs transition-all active:scale-[0.99] cursor-pointer"
+    >
+      <span class="w-6 h-6 rounded-xl bg-cream border border-apricot-300 flex items-center justify-center shrink-0">
+        <!-- Gatinho fofinho miniatura -->
+        <svg class="w-4 h-4" viewBox="0 0 64 64" fill="none">
+          <path d="M15 25L12 10L25 18Z" fill="#FDBA74" stroke="#5C4033" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M49 25L52 10L39 18Z" fill="#FDBA74" stroke="#5C4033" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="20" ry="16" fill="#FFFBF5" stroke="#5C4033" stroke-width="3"/>
+          <circle cx="25" cy="34" r="2.5" fill="#5C4033"/>
+          <circle cx="39" cy="34" r="2.5" fill="#5C4033"/>
+          <polygon points="32,37 29.5,40 34.5,40" fill="#FB7185"/>
+        </svg>
+      </span>
+      <span>Instalar MiauCare no celular</span>
+    </button>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- TELA 1: ACESSO POR SENHA COMPARTILHADA (SHA-256)                      -->
   <!-- ===================================================================== -->
   <section id="login-screen" class="w-full min-h-screen sm:min-h-[820px] sm:max-w-[440px] bg-cream sm:rounded-[36px] sm:border-[6px] sm:border-white shadow-xl flex flex-col justify-between p-6 sm:p-8">
     <div class="my-auto py-6">
-      <!-- Ícone Gatinho -->
-      <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-100/80 border border-amber-200 flex items-center justify-center shadow-xs mb-5">
-        <svg class="w-12 h-12 text-amber-600" viewBox="0 0 64 64" fill="none">
-          <path d="M16 26L14 12L26 19" fill="#FDBA74" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M48 26L50 12L38 19" fill="#FDBA74" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M14 34C14 23.5 22.1 16 32 16C41.9 16 50 23.5 50 34C50 44.5 42.5 50 32 50C21.5 50 14 44.5 14 34Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
-          <circle cx="21" cy="37" r="3" fill="#FED7AA"/>
-          <circle cx="43" cy="37" r="3" fill="#FED7AA"/>
-          <path d="M22 31C23 29.5 25 29.5 26 31" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M38 31C39 29.5 41 29.5 42 31" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M30 35.5H34L32 37.5L30 35.5Z" fill="#F97316" stroke="#1E293B" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M28.5 39.5C29.5 41 31 41 32 39.5C33 41 34.5 41 35.5 39.5" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Desenho simples e fofinho de gatinho em laranja bebê -->
+      <div class="w-24 h-24 mx-auto rounded-[28px] bg-apricot-100 border-2 border-apricot-200 flex items-center justify-center shadow-xs mb-5">
+        <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 25L11 10L25 18Z" fill="#FDBA74" stroke="#5C4033" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M50 25L53 10L39 18Z" fill="#FDBA74" stroke="#5C4033" stroke-width="2.6" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="20" ry="16.5" fill="#FFFBF5" stroke="#5C4033" stroke-width="2.6"/>
+          <circle cx="24.5" cy="34" r="2.6" fill="#5C4033"/>
+          <circle cx="39.5" cy="34" r="2.6" fill="#5C4033"/>
+          <circle cx="23.7" cy="33.2" r="0.9" fill="#FFFFFF"/>
+          <circle cx="38.7" cy="33.2" r="0.9" fill="#FFFFFF"/>
+          <ellipse cx="20.5" cy="38" rx="3" ry="1.8" fill="#FDBA74" opacity="0.8"/>
+          <ellipse cx="43.5" cy="38" rx="3" ry="1.8" fill="#FDBA74" opacity="0.8"/>
+          <polygon points="32,36.8 29.5,39.5 34.5,39.5" fill="#FB7185"/>
+          <path d="M28 41.5C29.8 44 31.2 44 32 41.5C32.8 44 34.2 44 36 41.5" stroke="#5C4033" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M11 36H17M11 40.5H17" stroke="#5C4033" stroke-width="1.9" stroke-linecap="round"/>
+          <path d="M47 36H53M47 40.5H53" stroke="#5C4033" stroke-width="1.9" stroke-linecap="round"/>
         </svg>
       </div>
 
       <div class="text-center">
-        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
-          MiauCare • Acesso Compartilhado
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-apricot-600 bg-apricot-100 border border-apricot-200 px-3 py-1 rounded-full">
+          MiauCare • Cantinho do Gatinho
         </span>
-        <h1 class="text-2xl font-extrabold text-slate-800 mt-3">Senha da Casa</h1>
-        <p class="text-xs text-slate-500 mt-2 leading-relaxed max-w-[300px] mx-auto">
-          Digite a senha combinada entre vocês dois. Apenas quem tem essa senha exata acessa e atualiza os remédios do gato.
+        <h1 class="text-2xl font-extrabold text-cocoa-900 mt-3">Senha da Casa</h1>
+        <p class="text-xs text-cocoa-500 mt-2 leading-relaxed max-w-[300px] mx-auto">
+          Digite a senha combinada entre vocês dois. Apenas quem tem essa senha exata acessa e atualiza os remédios do gatinho.
         </p>
       </div>
 
       <form id="login-form" class="mt-7 space-y-4">
         <div>
-          <label for="shared-password-input" class="block text-xs font-bold text-slate-700 mb-1.5">
+          <label for="shared-password-input" class="block text-xs font-bold text-cocoa-700 mb-1.5">
             Senha Compartilhada (mínimo 6 caracteres)
           </label>
           <div class="relative">
@@ -133,13 +172,13 @@
               type="password"
               autocomplete="current-password"
               placeholder="Digite a senha combinada..."
-              class="w-full bg-white border-2 border-slate-200 focus:border-amber-500 rounded-2xl px-4 py-3.5 pr-12 text-sm font-semibold text-slate-800 outline-none transition-colors"
+              class="w-full bg-white border-2 border-apricot-200 focus:border-apricot-400 rounded-2xl px-4 py-3.5 pr-12 text-sm font-semibold text-cocoa-900 outline-none transition-colors"
             />
             <button
               type="button"
               id="toggle-password-btn"
               aria-label="Mostrar ou ocultar senha"
-              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-xl text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-xl text-cocoa-400 hover:text-cocoa-900 transition-colors cursor-pointer"
             >
               <!-- Olho Aberto -->
               <svg id="eye-open-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -163,7 +202,7 @@
         <button
           type="submit"
           id="enter-house-btn"
-          class="w-full bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-5 rounded-2xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+          class="w-full bg-apricot-400 hover:bg-apricot-500 active:scale-[0.99] text-white font-bold text-sm py-3.5 px-5 rounded-2xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
         >
           <span>Entrar na Casa</span>
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -174,14 +213,17 @@
       </form>
 
       <!-- Aviso discreto de Modo Demonstração / Local -->
-      <div id="demo-mode-banner" class="hidden mt-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-800 leading-relaxed">
-        <span class="font-bold block mb-0.5">Modo Demonstração / Local Ativo</span>
-        As chaves do Firebase ainda não foram preenchidas em <code class="font-mono bg-white/80 px-1 rounded">FIREBASE_CONFIG</code>. Você já pode testar tudo normalmente neste aparelho.
+      <div id="demo-mode-banner" class="hidden mt-5 p-3.5 rounded-2xl bg-apricot-50 border border-apricot-200 text-xs text-cocoa-700 leading-relaxed">
+        <span class="font-bold text-apricot-600 block mb-0.5">Modo Local Ativo</span>
+        As chaves do Firebase ainda não foram preenchidas em <code class="font-mono bg-white px-1 rounded">FIREBASE_CONFIG</code>. Você já pode testar o app neste aparelho.
       </div>
     </div>
 
-    <footer class="pt-4 border-t border-slate-200/70 text-center">
-      <p class="text-xs font-medium text-slate-400">MiauCare • Cuidado compartilhado</p>
+    <footer class="pt-4 border-t border-apricot-200/70 text-center space-y-1">
+      <p class="text-[11px] font-medium text-cocoa-400">
+        No celular, você também pode adicionar à tela inicial pelo menu do navegador.
+      </p>
+      <p class="text-xs font-semibold text-cocoa-400">MiauCare • Feito com carinho</p>
     </footer>
   </section>
 
@@ -190,24 +232,41 @@
   <!-- ===================================================================== -->
   <main id="app-screen" class="hidden w-full min-h-screen sm:min-h-[820px] sm:max-w-[440px] bg-cream sm:rounded-[36px] sm:border-[6px] sm:border-white shadow-xl flex flex-col">
 
-    <!-- Cabeçalho -->
-    <header class="px-5 pt-6 pb-4 bg-gradient-to-b from-amber-50/90 to-cream sm:rounded-t-[30px] border-b border-slate-200/60">
+    <!-- Cabeçalho em tons suaves de laranja bebê -->
+    <header class="px-5 pt-6 pb-4 bg-gradient-to-b from-apricot-100/90 via-apricot-50/70 to-cream sm:rounded-t-[30px] border-b border-apricot-200/70">
       <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-xl font-extrabold text-slate-800 tracking-tight">MiauCare</h1>
-            <span id="sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-              <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span id="sync-label">Sincronizado</span>
-            </span>
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Gatinho fofinho no cabeçalho -->
+          <div class="w-12 h-12 rounded-2xl bg-white border-2 border-apricot-200 flex items-center justify-center shadow-2xs shrink-0">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+              <path d="M14 25L11 10L25 18Z" fill="#FDBA74" stroke="#5C4033" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M50 25L53 10L39 18Z" fill="#FDBA74" stroke="#5C4033" stroke-width="2.6" stroke-linejoin="round"/>
+              <ellipse cx="32" cy="36" rx="20" ry="16.5" fill="#FFFBF5" stroke="#5C4033" stroke-width="2.6"/>
+              <circle cx="24.5" cy="34" r="2.6" fill="#5C4033"/>
+              <circle cx="39.5" cy="34" r="2.6" fill="#5C4033"/>
+              <ellipse cx="20.5" cy="38" rx="3" ry="1.8" fill="#FDBA74" opacity="0.8"/>
+              <ellipse cx="43.5" cy="38" rx="3" ry="1.8" fill="#FDBA74" opacity="0.8"/>
+              <polygon points="32,36.8 29.5,39.5 34.5,39.5" fill="#FB7185"/>
+              <path d="M28 41.5C29.8 44 31.2 44 32 41.5C32.8 44 34.2 44 36 41.5" stroke="#5C4033" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
           </div>
 
-          <!-- Relógio em tempo real + Data atual -->
-          <div class="mt-1.5 flex items-center gap-2 text-xs font-semibold text-slate-500 flex-wrap">
-            <span id="live-clock" class="font-mono font-bold text-slate-700 bg-white px-2 py-0.5 rounded-lg border border-slate-200/80 shadow-2xs">--:--:--</span>
-            <span id="live-date" class="capitalize">--/--/----</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xl font-extrabold text-cocoa-900 tracking-tight">MiauCare</h1>
+              <span id="sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span id="sync-label">Sincronizado</span>
+              </span>
+            </div>
+
+            <!-- Relógio em tempo real + Data atual -->
+            <div class="mt-1 flex items-center gap-2 text-xs font-semibold text-cocoa-500 flex-wrap">
+              <span id="live-clock" class="font-mono font-bold text-cocoa-900 bg-white px-2 py-0.5 rounded-lg border border-apricot-200 shadow-2xs">--:--:--</span>
+              <span id="live-date" class="capitalize">--/--/----</span>
+            </div>
+            <p class="text-[11px] text-cocoa-400 mt-0.5">Ciclo diário • Zera automaticamente às 02:00</p>
           </div>
-          <p class="text-[11px] text-slate-400 mt-1">Ciclo diário • Zera automaticamente às 02:00</p>
         </div>
 
         <!-- Botões do Cabeçalho: Zerar Dia e Sair / Trocar Senha -->
@@ -216,7 +275,7 @@
             type="button"
             id="reset-day-btn"
             title="Zerar todas as marcações do ciclo atual"
-            class="px-3 py-2 rounded-2xl bg-white border border-slate-200 text-slate-600 hover:text-amber-600 hover:border-amber-300 text-xs font-bold shadow-2xs transition-all active:scale-95 cursor-pointer"
+            class="px-3 py-2 rounded-2xl bg-white border border-apricot-200 text-cocoa-700 hover:text-apricot-600 hover:border-apricot-300 text-xs font-bold shadow-2xs transition-all active:scale-95 cursor-pointer"
           >
             Zerar Dia
           </button>
@@ -225,7 +284,7 @@
             type="button"
             id="logout-btn"
             title="Sair / Trocar Senha"
-            class="px-2.5 py-2 rounded-2xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-300 text-xs font-bold shadow-2xs transition-all active:scale-95 cursor-pointer flex items-center gap-1"
+            class="px-2.5 py-2 rounded-2xl bg-white border border-apricot-200 text-cocoa-500 hover:text-rose-600 hover:border-rose-300 text-xs font-bold shadow-2xs transition-all active:scale-95 cursor-pointer flex items-center gap-1"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -238,15 +297,15 @@
       </div>
 
       <!-- Aviso discreto se estiver em modo local dentro do app -->
-      <div id="app-demo-notice" class="hidden mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-800">
+      <div id="app-demo-notice" class="hidden mt-3 px-3 py-2 rounded-xl bg-apricot-100/80 border border-apricot-200 text-[11px] font-medium text-cocoa-700">
         Modo local ativo (preencha <code class="font-mono font-bold">FIREBASE_CONFIG</code> para sincronizar entre dois celulares).
       </div>
 
       <!-- Identificação Visual ("Quem marca") -->
-      <div class="mt-4 bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs">
+      <div class="mt-4 bg-white rounded-2xl p-3.5 border border-apricot-200/80 shadow-2xs">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3" role="group" aria-label="Escolher cor de identificação">
-            <span class="text-xs font-bold text-slate-700">Quem marca:</span>
+            <span class="text-xs font-bold text-cocoa-700">Quem marca:</span>
 
             <!-- Botão Quadrado Verde Bebê -->
             <button
@@ -280,18 +339,18 @@
           </span>
         </div>
 
-        <p class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] font-medium text-slate-500">
+        <p class="mt-2.5 pt-2 border-t border-apricot-50 text-[11px] font-medium text-cocoa-500">
           Ao marcar sua identificação, suas ações estarão identificadas dessa forma.
         </p>
       </div>
 
       <!-- Barra de Progresso -->
-      <div class="mt-3.5 bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs">
+      <div class="mt-3.5 bg-white rounded-2xl p-3.5 border border-apricot-200/80 shadow-2xs">
         <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-          <span class="text-slate-600">Progresso de hoje</span>
-          <span id="progress-label" class="text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">0 de 0 concluídos</span>
+          <span class="text-cocoa-700">Progresso de hoje</span>
+          <span id="progress-label" class="text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">0 de 0 concluídos</span>
         </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+        <div class="w-full h-2.5 bg-apricot-100 rounded-full overflow-hidden">
           <div id="progress-fill" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
@@ -299,11 +358,11 @@
 
     <!-- Barra Superior da Lista + Botão Novo Remédio -->
     <div class="px-5 pt-4 pb-2 flex items-center justify-between">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Medicamentos</h2>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-cocoa-400">Medicamentos</h2>
       <button
         type="button"
         id="open-new-med-btn"
-        class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-sm transition-all cursor-pointer"
+        class="inline-flex items-center gap-1.5 bg-apricot-400 hover:bg-apricot-500 active:scale-95 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-sm transition-all cursor-pointer"
       >
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
           <path d="M12 5v14M5 12h14"/>
@@ -317,16 +376,19 @@
 
     <!-- Estado Vazio -->
     <div id="empty-state" class="hidden flex-1 flex flex-col items-center justify-center px-8 py-12 text-center">
-      <p class="text-sm font-bold text-slate-700">Nenhum remédio cadastrado</p>
-      <p class="text-xs text-slate-500 mt-1">Toque em <strong>Novo Remédio</strong> para adicionar o primeiro medicamento.</p>
+      <p class="text-sm font-bold text-cocoa-900">Nenhum remédio cadastrado</p>
+      <p class="text-xs text-cocoa-500 mt-1">Toque em <strong>Novo Remédio</strong> para adicionar o primeiro medicamento.</p>
     </div>
 
     <!-- Rodapé -->
-    <footer class="mt-auto py-4 px-5 bg-white/70 border-t border-slate-200/60 text-center sm:rounded-b-[30px]">
+    <footer class="mt-auto py-4 px-5 bg-apricot-50/80 border-t border-apricot-200/70 text-center space-y-1.5 sm:rounded-b-[30px]">
+      <p class="text-[11px] font-medium text-cocoa-400">
+        Para instalar no celular: use o botão acima ou "Adicionar à tela inicial" no navegador.
+      </p>
       <button
         type="button"
         id="footer-logout-btn"
-        class="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+        class="text-xs font-semibold text-cocoa-500 hover:text-cocoa-900 transition-colors cursor-pointer"
       >
         Sair / Trocar Senha da Casa
       </button>
@@ -336,23 +398,23 @@
   <!-- ===================================================================== -->
   <!-- TOAST DE FEEDBACK                                                     -->
   <!-- ===================================================================== -->
-  <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-200 fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap">
+  <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-200 fixed bottom-6 left-1/2 -translate-x-1/2 bg-cocoa-900 text-cream text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap">
     Salvo!
   </div>
 
   <!-- ===================================================================== -->
   <!-- MODAL 1: CONFIRMAÇÃO DE CHECK / DESMARCAR CHECK                       -->
   <!-- ===================================================================== -->
-  <div id="check-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-2xs">
-    <div class="w-full max-w-[360px] bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 text-center modal-animate">
+  <div id="check-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa-900/45 backdrop-blur-2xs">
+    <div class="w-full max-w-[360px] bg-white rounded-3xl p-6 shadow-2xl border border-apricot-200 text-center modal-animate">
       <div id="check-modal-icon" class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </div>
 
-      <h3 id="check-modal-title" class="text-base font-extrabold text-slate-800">Confirmar dose?</h3>
-      <p id="check-modal-desc" class="text-xs text-slate-500 mt-1.5 leading-relaxed"></p>
+      <h3 id="check-modal-title" class="text-base font-extrabold text-cocoa-900">Confirmar dose?</h3>
+      <p id="check-modal-desc" class="text-xs text-cocoa-500 mt-1.5 leading-relaxed"></p>
 
       <div class="mt-3.5 flex justify-center">
         <div id="check-modal-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-[#D1FAE5] border-[#34D399] text-emerald-900">
@@ -365,7 +427,7 @@
         <button
           type="button"
           id="check-modal-cancel"
-          class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+          class="flex-1 py-3 px-4 rounded-2xl bg-apricot-50 hover:bg-apricot-100 text-cocoa-700 text-xs font-bold transition-colors cursor-pointer"
         >
           Cancelar
         </button>
@@ -383,27 +445,27 @@
   <!-- ===================================================================== -->
   <!-- MODAL 2: DUPLA CONFIRMAÇÃO (ZERAR DIA OU EXCLUIR REMÉDIO)             -->
   <!-- ===================================================================== -->
-  <div id="double-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-2xs">
-    <div class="w-full max-w-[360px] bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 text-center modal-animate">
-      <span id="double-step-badge" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-3">
+  <div id="double-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa-900/45 backdrop-blur-2xs">
+    <div class="w-full max-w-[360px] bg-white rounded-3xl p-6 shadow-2xl border border-apricot-200 text-center modal-animate">
+      <span id="double-step-badge" class="inline-block px-3 py-1 rounded-full bg-apricot-100 text-apricot-600 text-[11px] font-bold mb-3">
         Etapa 1 de 2
       </span>
 
-      <h3 id="double-modal-title" class="text-base font-extrabold text-slate-800">Tem certeza?</h3>
-      <p id="double-modal-desc" class="text-xs text-slate-500 mt-1.5 leading-relaxed"></p>
+      <h3 id="double-modal-title" class="text-base font-extrabold text-cocoa-900">Tem certeza?</h3>
+      <p id="double-modal-desc" class="text-xs text-cocoa-500 mt-1.5 leading-relaxed"></p>
 
       <div class="mt-6 flex items-center gap-2.5">
         <button
           type="button"
           id="double-modal-cancel"
-          class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+          class="flex-1 py-3 px-4 rounded-2xl bg-apricot-50 hover:bg-apricot-100 text-cocoa-700 text-xs font-bold transition-colors cursor-pointer"
         >
           Cancelar
         </button>
         <button
           type="button"
           id="double-modal-next"
-          class="flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          class="flex-1 py-3 px-4 rounded-2xl bg-apricot-400 hover:bg-apricot-500 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
         >
           Continuar
         </button>
@@ -414,15 +476,15 @@
   <!-- ===================================================================== -->
   <!-- MODAL 3: NOVO REMÉDIO                                                 -->
   <!-- ===================================================================== -->
-  <div id="new-med-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-2xs">
-    <div class="w-full max-w-[380px] bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 modal-animate">
+  <div id="new-med-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-cocoa-900/45 backdrop-blur-2xs">
+    <div class="w-full max-w-[380px] bg-white rounded-3xl p-6 shadow-2xl border border-apricot-200 modal-animate">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-extrabold text-slate-800">Novo Remédio</h3>
+        <h3 class="text-base font-extrabold text-cocoa-900">Novo Remédio</h3>
         <button
           type="button"
           id="close-new-med-btn"
           aria-label="Fechar janela"
-          class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+          class="p-1.5 rounded-xl text-cocoa-400 hover:text-cocoa-900 hover:bg-apricot-50 cursor-pointer"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"/>
@@ -433,45 +495,45 @@
 
       <form id="new-med-form" class="space-y-3.5">
         <div>
-          <label for="new-med-name" class="block text-xs font-bold text-slate-700 mb-1">Nome do remédio</label>
+          <label for="new-med-name" class="block text-xs font-bold text-cocoa-700 mb-1">Nome do remédio</label>
           <input
             id="new-med-name"
             type="text"
             required
             placeholder="Ex.: Prednisolona"
-            class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+            class="w-full rounded-2xl border border-apricot-200 focus:border-apricot-400 px-3.5 py-2.5 text-sm font-medium text-cocoa-900 outline-none"
           />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="new-med-dose" class="block text-xs font-bold text-slate-700 mb-1">Dosagem</label>
+            <label for="new-med-dose" class="block text-xs font-bold text-cocoa-700 mb-1">Dosagem</label>
             <input
               id="new-med-dose"
               type="text"
               required
               placeholder="Ex.: 1/2 comp."
-              class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+              class="w-full rounded-2xl border border-apricot-200 focus:border-apricot-400 px-3.5 py-2.5 text-sm font-medium text-cocoa-900 outline-none"
             />
           </div>
 
           <div>
-            <label for="new-med-time" class="block text-xs font-bold text-slate-700 mb-1">Horário</label>
+            <label for="new-med-time" class="block text-xs font-bold text-cocoa-700 mb-1">Horário</label>
             <input
               id="new-med-time"
               type="time"
               required
               value="08:00"
-              class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+              class="w-full rounded-2xl border border-apricot-200 focus:border-apricot-400 px-3.5 py-2.5 text-sm font-medium text-cocoa-900 outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label for="new-med-frequency" class="block text-xs font-bold text-slate-700 mb-1">Frequência</label>
+          <label for="new-med-frequency" class="block text-xs font-bold text-cocoa-700 mb-1">Frequência</label>
           <select
             id="new-med-frequency"
-            class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+            class="w-full rounded-2xl border border-apricot-200 focus:border-apricot-400 bg-white px-3.5 py-2.5 text-sm font-medium text-cocoa-900 outline-none"
           >
             <option value="daily">Diário</option>
             <option value="alternate">Dia sim, dia não</option>
@@ -480,15 +542,15 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label for="new-med-note" class="block text-xs font-bold text-slate-700">Observação (opcional)</label>
-            <span id="new-med-note-count" class="text-[11px] font-medium text-slate-400">0/25</span>
+            <label for="new-med-note" class="block text-xs font-bold text-cocoa-700">Observação (opcional)</label>
+            <span id="new-med-note-count" class="text-[11px] font-medium text-cocoa-400">0/25</span>
           </div>
           <input
             id="new-med-note"
             type="text"
             maxlength="25"
             placeholder="Obs. (até 25 caracteres)"
-            class="w-full rounded-2xl border border-slate-200 focus:border-amber-500 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-none"
+            class="w-full rounded-2xl border border-apricot-200 focus:border-apricot-400 px-3.5 py-2.5 text-sm font-medium text-cocoa-900 outline-none"
           />
         </div>
 
@@ -496,13 +558,13 @@
           <button
             type="button"
             id="cancel-new-med-btn"
-            class="flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+            class="flex-1 py-3 px-4 rounded-2xl bg-apricot-50 hover:bg-apricot-100 text-cocoa-700 text-xs font-bold transition-colors cursor-pointer"
           >
             Cancelar
           </button>
           <button
             type="submit"
-            class="flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+            class="flex-1 py-3 px-4 rounded-2xl bg-apricot-400 hover:bg-apricot-500 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
             Salvar Remédio
           </button>
@@ -519,7 +581,6 @@
     // 1. CONFIGURAÇÃO DO FIREBASE REALTIME DATABASE
     // Cole abaixo os dados do seu projeto Firebase (Configurações do Projeto > Seus apps)
     // =========================================================================
-    
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCI1BVYpDOUH9-kcJmFB4Ga1qyaB1ANHtg",
       authDomain: "miaucare-gato.firebaseapp.com",
@@ -529,7 +590,7 @@
       messagingSenderId: "440797091781",
       appId: "1:440797091781:web:ff4b9f6bb3ab32dca69dac"
     };
-    
+
     // =========================================================================
     // 2. CHAVES DE ARMAZENAMENTO E ESTADO GLOBAL
     // =========================================================================
@@ -546,17 +607,74 @@
     let currentCycleKey = '';
     let noteDebounceTimers = {};
     let toastTimer = null;
+    let deferredInstallPrompt = null;
 
     // Estados dos modais
     let pendingCheckAction = null;
     let pendingDoubleAction = null;
 
     // =========================================================================
-    // 3. FUNÇÕES DE DATA, RELÓGIO E CICLO DIÁRIO (RESET ÀS 02:00 AM)
+    // 3. MANIFEST DINÂMICO E INSTALAÇÃO NO CELULAR (PWA)
+    // =========================================================================
+    function setupInstallManifest() {
+      const catSvg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
+        '<rect width="192" height="192" rx="44" fill="#FFEDD5"/>' +
+        '<path d="M39 72 L28 30 L69 52 Z" fill="#FDBA74" stroke="#5C4033" stroke-width="6" stroke-linejoin="round"/>' +
+        '<path d="M153 72 L164 30 L123 52 Z" fill="#FDBA74" stroke="#5C4033" stroke-width="6" stroke-linejoin="round"/>' +
+        '<ellipse cx="96" cy="108" rx="58" ry="48" fill="#FFFBF5" stroke="#5C4033" stroke-width="6"/>' +
+        '<circle cx="74" cy="102" r="7.2" fill="#5C4033"/>' +
+        '<circle cx="118" cy="102" r="7.2" fill="#5C4033"/>' +
+        '<circle cx="71.6" cy="99.6" r="2.4" fill="#FFFFFF"/>' +
+        '<circle cx="115.6" cy="99.6" r="2.4" fill="#FFFFFF"/>' +
+        '<ellipse cx="62" cy="114" rx="8.5" ry="5.2" fill="#FDBA74" opacity="0.8"/>' +
+        '<ellipse cx="130" cy="114" rx="8.5" ry="5.2" fill="#FDBA74" opacity="0.8"/>' +
+        '<polygon points="96,110 89,118 103,118" fill="#FB7185"/>' +
+        '<path d="M84 124 Q90 131 96 124 Q102 131 108 124" fill="none" stroke="#5C4033" stroke-width="4.8" stroke-linecap="round"/>' +
+        '<line x1="36" y1="108" x2="58" y2="111" stroke="#5C4033" stroke-width="4.2" stroke-linecap="round"/>' +
+        '<line x1="36" y1="120" x2="58" y2="119" stroke="#5C4033" stroke-width="4.2" stroke-linecap="round"/>' +
+        '<line x1="156" y1="108" x2="134" y2="111" stroke="#5C4033" stroke-width="4.2" stroke-linecap="round"/>' +
+        '<line x1="156" y1="120" x2="134" y2="119" stroke="#5C4033" stroke-width="4.2" stroke-linecap="round"/>' +
+        '</svg>';
+
+      const catIconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(catSvg);
+
+      const manifestLink = document.getElementById('pwa-manifest');
+      if (manifestLink) {
+        const manifestData = {
+          name: 'MiauCare — Remédios do Gatinho',
+          short_name: 'MiauCare',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          background_color: '#FFFBF5',
+          theme_color: '#FFEDD5',
+          icons: [
+            {
+              src: catIconDataUrl,
+              sizes: '192x192',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            },
+            {
+              src: catIconDataUrl,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        manifestLink.href = URL.createObjectURL(blob);
+      }
+    }
+
+    // =========================================================================
+    // 4. FUNÇÕES DE DATA, RELÓGIO E CICLO DIÁRIO (RESET ÀS 02:00 AM)
     // =========================================================================
     function getCycleDateKey(dateObj = new Date()) {
       const adjusted = new Date(dateObj.getTime());
-      // Antes das 02:00 AM ainda pertence ao ciclo do dia anterior
       if (adjusted.getHours() < 2) {
         adjusted.setDate(adjusted.getDate() - 1);
       }
@@ -622,14 +740,14 @@
     }
 
     // =========================================================================
-    // 4. REMÉDIOS PADRÃO (CARREGADOS QUANDO A SALA AINDA NÃO EXISTE)
+    // 5. REMÉDIOS PADRÃO (CARREGADOS QUANDO A SALA AINDA NÃO EXISTE)
     // =========================================================================
     function createDefaultMedications() {
       const todayAnchor = getCycleDateKey(new Date());
       return [
         {
-          id: 'med-mitz',
-          name: 'Mitz',
+          id: 'med-mirtz',
+          name: 'Mirtz',
           dose: '1/2 comprimido',
           time: '08:00',
           frequency: 'alternate',
@@ -688,10 +806,22 @@
           checkedAt: null
         },
         {
-          id: 'med-pepsamar',
+          id: 'med-pepsamar-1',
           name: 'Pepsamar',
           dose: '1/4 comprimido',
           time: '22:00',
+          frequency: 'daily',
+          anchorDate: todayAnchor,
+          note: '',
+          checked: false,
+          checkedBy: null,
+          checkedAt: null
+        },
+        {
+          id: 'med-pepsamar-2',
+          name: 'Pepsamar',
+          dose: '1/4 comprimido',
+          time: '22:30',
           frequency: 'daily',
           anchorDate: todayAnchor,
           note: '',
@@ -703,7 +833,7 @@
     }
 
     // =========================================================================
-    // 5. HASH SHA-256 (WEB CRYPTO API + FALLBACK PURO EM JAVASCRIPT)
+    // 6. HASH SHA-256 (WEB CRYPTO API + FALLBACK PURO EM JAVASCRIPT)
     // =========================================================================
     function sha256PureJS(ascii) {
       function rightRotate(value, amount) {
@@ -801,7 +931,7 @@
     }
 
     // =========================================================================
-    // 6. INICIALIZAÇÃO DO FIREBASE E SINCRONIZAÇÃO EM TEMPO REAL
+    // 7. INICIALIZAÇÃO DO FIREBASE E SINCRONIZAÇÃO EM TEMPO REAL
     // =========================================================================
     function initFirebase() {
       const hasConfig =
@@ -863,8 +993,8 @@
       dot.className = 'w-2 h-2 rounded-full';
 
       if (mode === 'local') {
-        badge.classList.add('bg-amber-100', 'text-amber-800');
-        dot.classList.add('bg-amber-500');
+        badge.classList.add('bg-apricot-100', 'text-apricot-600');
+        dot.classList.add('bg-apricot-400');
         label.textContent = text || 'Modo Local';
       } else if (mode === 'syncing') {
         badge.classList.add('bg-sky-100', 'text-sky-800');
@@ -1013,7 +1143,6 @@
               setSyncStatus('synced', `Sincronizado (${formatShortTime()})`);
             }
           } else {
-            // Sala nova: inicializa com os 6 remédios padrão
             medications = createDefaultMedications();
             currentCycleKey = expectedCycle;
             renderMedications();
@@ -1034,7 +1163,7 @@
     }
 
     // =========================================================================
-    // 7. IDENTIFICAÇÃO VISUAL ("QUEM MARCA": VERDE BEBÊ OU ROSA CLARO)
+    // 8. IDENTIFICAÇÃO VISUAL ("QUEM MARCA": VERDE BEBÊ OU ROSA CLARO)
     // =========================================================================
     function setActiveRole(role, notify = false) {
       currentRole = role === 'pink' ? 'pink' : 'green';
@@ -1073,7 +1202,7 @@
     }
 
     // =========================================================================
-    // 8. RENDERIZAÇÃO DOS CARTÕES E PROGRESSO
+    // 9. RENDERIZAÇÃO DOS CARTÕES E PROGRESSO
     // =========================================================================
     function escapeHtml(str) {
       return String(str || '')
@@ -1108,7 +1237,6 @@
       container.classList.remove('hidden');
       emptyState.classList.add('hidden');
 
-      // Mantém foco se o usuário estiver digitando na observação ou nome/dose
       const activeEl = document.activeElement;
       const activeId = activeEl ? activeEl.dataset.medId : null;
       const activeField = activeEl ? activeEl.dataset.field : null;
@@ -1121,11 +1249,10 @@
         const isAlternate = med.frequency === 'alternate';
         const dueToday = isAlternate ? isAlternateDueToday(med.anchorDate) : true;
 
-        // Badge de Frequência
         let freqHtml = '';
         if (!isAlternate) {
           freqHtml = `
-            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-apricot-100/80 text-cocoa-700">
               Diário
             </span>
           `;
@@ -1135,7 +1262,7 @@
               <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold ${
                 dueToday
                   ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                  : 'bg-amber-100 text-amber-800 border border-amber-200'
+                  : 'bg-apricot-100 text-apricot-600 border border-apricot-200'
               }">
                 ${dueToday ? 'Dia sim, dia não • Hoje' : 'Dia sim, dia não • Folga hoje'}
               </span>
@@ -1144,7 +1271,7 @@
                 data-action="flip-alternate"
                 data-med-id="${escapeHtml(med.id)}"
                 title="Inverter qual dia é o dia sim"
-                class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:border-slate-300 transition-colors cursor-pointer"
+                class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-white border border-apricot-200 text-cocoa-500 hover:text-cocoa-900 hover:border-apricot-300 transition-colors cursor-pointer"
               >
                 Alternar dia
               </button>
@@ -1152,7 +1279,6 @@
           `;
         }
 
-        // Identificação bloqueada de quem marcou
         let markerStatusHtml = '';
         if (isChecked && med.checkedBy) {
           const isPink = med.checkedBy === 'pink';
@@ -1176,7 +1302,7 @@
           `;
         } else {
           markerStatusHtml = `
-            <span class="text-[11px] font-medium text-slate-400">
+            <span class="text-[11px] font-medium text-cocoa-400">
               ${isAlternate && !dueToday ? 'Pausa programada hoje' : 'Aguardando dose'}
             </span>
           `;
@@ -1187,13 +1313,12 @@
           isChecked
             ? 'bg-emerald-50/45 border-emerald-200 shadow-2xs'
             : isAlternate && !dueToday
-            ? 'bg-white/75 border-slate-200/80'
-            : 'bg-white border-slate-200/90 shadow-xs'
+            ? 'bg-white/75 border-apricot-200/70'
+            : 'bg-white border-apricot-200/85 shadow-xs'
         }`;
 
         card.innerHTML = `
           <div class="flex items-start justify-between gap-3">
-            <!-- Dados Editáveis do Remédio -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5">
                 <input
@@ -1203,12 +1328,11 @@
                   data-med-id="${escapeHtml(med.id)}"
                   aria-label="Nome do remédio"
                   class="w-full bg-transparent text-base font-extrabold ${
-                    isChecked ? 'line-through text-slate-400' : 'text-slate-800'
-                  } focus:bg-amber-50/70 focus:no-underline rounded-lg px-1.5 py-0.5 -ml-1.5 outline-none transition-colors truncate"
+                    isChecked ? 'line-through text-cocoa-400' : 'text-cocoa-900'
+                  } focus:bg-apricot-50 focus:no-underline rounded-lg px-1.5 py-0.5 -ml-1.5 outline-none transition-colors truncate"
                 />
               </div>
 
-              <!-- Dosagem e Horário Editáveis -->
               <div class="mt-1.5 flex items-center gap-2 flex-wrap">
                 <input
                   type="text"
@@ -1216,7 +1340,7 @@
                   data-field="dose"
                   data-med-id="${escapeHtml(med.id)}"
                   aria-label="Dosagem"
-                  class="w-32 bg-slate-50 hover:bg-amber-50/60 focus:bg-amber-50 border border-slate-200/80 rounded-xl px-2.5 py-1 text-xs font-semibold text-slate-700 outline-none"
+                  class="w-32 bg-apricot-50/70 hover:bg-apricot-100/70 focus:bg-apricot-100 border border-apricot-200/80 rounded-xl px-2.5 py-1 text-xs font-semibold text-cocoa-700 outline-none"
                 />
 
                 <input
@@ -1225,17 +1349,15 @@
                   data-field="time"
                   data-med-id="${escapeHtml(med.id)}"
                   aria-label="Horário"
-                  class="bg-amber-50/80 border border-amber-200/80 rounded-xl px-2.5 py-1 text-xs font-bold text-amber-900 outline-none cursor-pointer"
+                  class="bg-apricot-100/80 border border-apricot-200 rounded-xl px-2.5 py-1 text-xs font-bold text-cocoa-900 outline-none cursor-pointer"
                 />
               </div>
 
-              <!-- Badge de Frequência -->
               <div class="mt-2.5">
                 ${freqHtml}
               </div>
             </div>
 
-            <!-- Coluna Direita: Botão Excluir + Botão Check Quadrado Grande -->
             <div class="flex flex-col items-end justify-between gap-3 shrink-0">
               <button
                 type="button"
@@ -1243,7 +1365,7 @@
                 data-med-id="${escapeHtml(med.id)}"
                 title="Excluir remédio"
                 aria-label="Excluir ${escapeHtml(med.name)}"
-                class="p-1.5 rounded-xl text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                class="p-1.5 rounded-xl text-cocoa-400/70 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
               >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 6h18"/>
@@ -1262,7 +1384,7 @@
                 class="w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
                   isChecked
                     ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
-                    : 'bg-cream border-slate-300 hover:border-emerald-400 text-transparent'
+                    : 'bg-cream border-apricot-300 hover:border-emerald-400 text-transparent'
                 }"
               >
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1272,8 +1394,7 @@
             </div>
           </div>
 
-          <!-- Rodapé do Cartão: Status de Quem Marcou + Observação (máx. 25 caracteres) -->
-          <div class="mt-3 pt-2.5 border-t border-slate-100 space-y-2">
+          <div class="mt-3 pt-2.5 border-t border-apricot-100 space-y-2">
             <div class="flex items-center justify-between">
               ${markerStatusHtml}
             </div>
@@ -1287,9 +1408,9 @@
                 data-med-id="${escapeHtml(med.id)}"
                 placeholder="Obs. (até 25 caracteres)"
                 aria-label="Observação de ${escapeHtml(med.name)}"
-                class="w-full rounded-xl border border-slate-200/80 bg-slate-50/80 focus:bg-white focus:border-amber-400 px-3 py-1.5 pr-11 text-xs font-medium text-slate-700 placeholder:text-slate-400 outline-none transition-colors"
+                class="w-full rounded-xl border border-apricot-200/80 bg-apricot-50/50 focus:bg-white focus:border-apricot-400 px-3 py-1.5 pr-11 text-xs font-medium text-cocoa-900 placeholder:text-cocoa-400 outline-none transition-colors"
               />
-              <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-400">
+              <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-cocoa-400">
                 ${(med.note || '').length}/25
               </span>
             </div>
@@ -1299,7 +1420,6 @@
         container.appendChild(card);
       });
 
-      // Restaura foco se o usuário estava digitando
       if (activeId && activeField) {
         const restored = container.querySelector(`[data-med-id="${activeId}"][data-field="${activeField}"]`);
         if (restored) {
@@ -1312,7 +1432,7 @@
     }
 
     // =========================================================================
-    // 9. MODAIS DE CONFIRMAÇÃO (CHECK E DUPLA CONFIRMAÇÃO)
+    // 10. MODAIS DE CONFIRMAÇÃO (CHECK E DUPLA CONFIRMAÇÃO)
     // =========================================================================
     function openCheckModal(medId) {
       const med = medications.find((m) => m.id === medId);
@@ -1348,7 +1468,7 @@
         confirmBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
       } else {
         const prevPink = med.checkedBy === 'pink';
-        iconBox.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center';
+        iconBox.className = 'w-12 h-12 mx-auto mb-3 rounded-2xl bg-apricot-100 text-apricot-600 flex items-center justify-center';
         titleEl.textContent = `Retirar check de ${med.name}?`;
         descEl.textContent = 'O remédio voltará a ficar pendente e a identificação será limpa.';
 
@@ -1361,7 +1481,7 @@
         pillTextEl.textContent = `Marcado por: ${prevPink ? 'Rosa Claro' : 'Verde Bebê'}`;
 
         confirmBtn.textContent = 'Retirar check';
-        confirmBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+        confirmBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-apricot-400 hover:bg-apricot-500 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
       }
 
       modal.classList.remove('hidden');
@@ -1419,10 +1539,10 @@
       badge.textContent = isStep1 ? 'Confirmação 1 de 2' : 'Confirmação 2 de 2';
 
       if (isStep1) {
-        badge.className = 'inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-3';
+        badge.className = 'inline-block px-3 py-1 rounded-full bg-apricot-100 text-apricot-600 text-[11px] font-bold mb-3';
         cancelBtn.textContent = 'Cancelar';
         nextBtn.textContent = 'Sim, continuar';
-        nextBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
+        nextBtn.className = 'flex-1 py-3 px-4 rounded-2xl bg-apricot-400 hover:bg-apricot-500 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer';
 
         if (isDelete) {
           title.textContent = `Excluir "${pendingDoubleAction.medName}"?`;
@@ -1472,7 +1592,7 @@
     }
 
     // =========================================================================
-    // 10. TOAST E NAVEGAÇÃO DE TELAS
+    // 11. TOAST E NAVEGAÇÃO DE TELAS
     // =========================================================================
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1508,13 +1628,39 @@
     }
 
     // =========================================================================
-    // 11. EVENTOS DA INTERFACE
+    // 12. EVENTOS DA INTERFACE E INSTALAÇÃO PWA
     // =========================================================================
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const banner = document.getElementById('install-banner-wrap');
+      if (banner) banner.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const banner = document.getElementById('install-banner-wrap');
+      if (banner) banner.classList.add('hidden');
+      showToast('MiauCare instalado na tela inicial!');
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
+      setupInstallManifest();
       initFirebase();
       updateClockAndDate();
 
-      // Atualiza relógio a cada segundo e verifica virada das 02:00 AM
+      const installBtn = document.getElementById('install-app-btn');
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          const banner = document.getElementById('install-banner-wrap');
+          if (banner) banner.classList.add('hidden');
+        });
+      }
+
       setInterval(async () => {
         updateClockAndDate();
         if (currentSalaHash) {
@@ -1522,12 +1668,10 @@
         }
       }, 1000);
 
-      // Se já houver sessão salva no localStorage, entra direto
       if (currentSalaHash && currentSalaHash.length === 64) {
         enterApp(currentSalaHash);
       }
 
-      // Mostrar / Ocultar Senha (Olhinho)
       const passInput = document.getElementById('shared-password-input');
       const togglePassBtn = document.getElementById('toggle-password-btn');
       const eyeOpen = document.getElementById('eye-open-icon');
@@ -1540,7 +1684,6 @@
         eyeClosed.classList.toggle('hidden', !isHidden);
       });
 
-      // Enviar Senha Compartilhada
       document.getElementById('login-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const password = passInput.value.trim();
@@ -1557,7 +1700,6 @@
         enterApp(salaHash);
       });
 
-      // Botões de Seleção "Quem marca"
       document.getElementById('select-green-btn').addEventListener('click', () => {
         setActiveRole('green', true);
       });
@@ -1566,7 +1708,6 @@
         setActiveRole('pink', true);
       });
 
-      // Botões Zerar Dia e Sair / Trocar Senha
       document.getElementById('reset-day-btn').addEventListener('click', () => {
         if (medications.length === 0) return;
         openDoubleConfirmModal('reset');
@@ -1575,14 +1716,12 @@
       document.getElementById('logout-btn').addEventListener('click', logoutRoom);
       document.getElementById('footer-logout-btn').addEventListener('click', logoutRoom);
 
-      // Modal Check
       document.getElementById('check-modal-cancel').addEventListener('click', closeCheckModal);
       document.getElementById('check-modal-confirm').addEventListener('click', executeCheckToggle);
       document.getElementById('check-modal').addEventListener('click', (e) => {
         if (e.target.id === 'check-modal') closeCheckModal();
       });
 
-      // Modal Dupla Confirmação
       document.getElementById('double-modal-cancel').addEventListener('click', () => {
         if (pendingDoubleAction && pendingDoubleAction.step === 2) {
           pendingDoubleAction.step = 1;
@@ -1606,7 +1745,6 @@
         if (e.target.id === 'double-confirm-modal') closeDoubleConfirmModal();
       });
 
-      // Modal Novo Remédio
       const newMedModal = document.getElementById('new-med-modal');
       const newMedForm = document.getElementById('new-med-form');
       const newMedNote = document.getElementById('new-med-note');
@@ -1661,7 +1799,6 @@
         showToast(`"${name}" adicionado!`);
       });
 
-      // Delegação de Eventos na Lista de Remédios
       const medsContainer = document.getElementById('meds-container');
 
       medsContainer.addEventListener('click', async (e) => {
@@ -1687,7 +1824,6 @@
         }
       });
 
-      // Digitação em tempo real no campo de Observação (com debounce para não travar no celular)
       medsContainer.addEventListener('input', (e) => {
         const target = e.target;
         if (target.dataset.field !== 'note') return;
@@ -1710,7 +1846,6 @@
         }, 500);
       });
 
-      // Edição de Nome, Dosagem e Horário
       medsContainer.addEventListener('change', async (e) => {
         const target = e.target;
         const field = target.dataset.field;
@@ -1739,62 +1874,6 @@
         }
       });
     });
-
-    let deferredInstallPrompt = null;
-
-(function setupPwaManifest() {
-  const catIconDataUrl =
-    'data:image/svg+xml,' +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#FCE7F3"/><path d="M42 69 L30 27 L72 51 Z" fill="#FDBA74" stroke="#44403C" stroke-width="6" stroke-linejoin="round"/><path d="M150 69 L162 27 L120 51 Z" fill="#FDBA74" stroke="#44403C" stroke-width="6" stroke-linejoin="round"/><ellipse cx="96" cy="105" rx="57" ry="48" fill="#FFEDD5" stroke="#44403C" stroke-width="6"/><circle cx="75" cy="99" r="7.5" fill="#292524"/><circle cx="117" cy="99" r="7.5" fill="#292524"/><circle cx="72.8" cy="96.8" r="2.7" fill="#FFFFFF"/><circle cx="114.8" cy="96.8" r="2.7" fill="#FFFFFF"/><polygon points="96,108 88.5,115.5 103.5,115.5" fill="#FB7185"/><path d="M84 121.5 Q96 130.5 108 121.5" fill="none" stroke="#44403C" stroke-width="5.2" stroke-linecap="round"/><line x1="42" y1="106.5" x2="66" y2="111" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/><line x1="42" y1="120" x2="66" y2="118.5" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/><line x1="150" y1="106.5" x2="126" y2="111" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/><line x1="150" y1="120" x2="126" y2="118.5" stroke="#44403C" stroke-width="4.5" stroke-linecap="round"/></svg>'
-    );
-
-  const manifestObj = {
-    name: "MiauCare",
-    short_name: "MiauCare",
-    start_url: "./",
-    display: "standalone",
-    background_color: "#FFFBEB",
-    theme_color: "#FCE7F3",
-    icons: [
-      {
-        src: catIconDataUrl,
-        sizes: "192x192",
-        type: "image/svg+xml",
-        purpose: "any maskable"
-      }
-    ]
-  };
-
-  const manifestLink = document.getElementById("pwaManifest");
-  if (manifestLink) {
-    const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-    manifestLink.href = URL.createObjectURL(blob);
-  }
-})();
-
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const btn = document.getElementById("installAppBtn");
-  if (btn) btn.style.display = "inline-flex";
-});
-
-async function triggerInstallApp() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt = null;
-  const btn = document.getElementById("installAppBtn");
-  if (btn) btn.style.display = "none";
-}
-
-window.addEventListener("appinstalled", () => {
-  deferredInstallPrompt = null;
-  const btn = document.getElementById("installAppBtn");
-  if (btn) btn.style.display = "none";
-});
-
   </script>
 </body>
 </html>
